@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ExternalLink, Heart, Inbox, LayoutDashboard, LogOut, Map, Menu, Plus, Users, X, Store, HardHat, PhoneCall, Star, Tags, Settings, Newspaper, History } from "lucide-react";
+import { ExternalLink, Heart, Inbox, LayoutDashboard, LogOut, Map, Menu, Plus, Users, X, Store, HardHat, PhoneCall, Star, Tags, Settings, Newspaper, History, PanelTop } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
 import { LogoMark } from "../Logo";
 
@@ -14,6 +14,7 @@ const LINKS = [
   { href: "/admin/users", label: "Users", icon: Users },
   { href: "/admin/interests", label: "Investor Interests", icon: Heart },
   { href: "/admin/enquiries", label: "Enquiries", icon: Inbox },
+  { href: "/admin/header-menu", label: "Header Menu", icon: PanelTop },
 ];
 
 const CONTENT_LINKS = [

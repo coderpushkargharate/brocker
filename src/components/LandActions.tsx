@@ -2,7 +2,7 @@
 
 import { useState, useTransition, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Bookmark, Check, Copy, Heart, Phone, Send, Share2 } from "lucide-react";
+import { Bookmark, Check, Copy, ExternalLink, Heart, Navigation, Phone, Send, Share2 } from "lucide-react";
 import { expressInterestAction, logCallAction, recordShareAction, recordViewAction, toggleSaveAction } from "@/app/actions/lands";
 import { trackLead } from "./Consent";
 
@@ -200,6 +200,67 @@ export function ShareListingButton({ landId, url, title }: { landId: string; url
     >
       <Share2 className="h-4 w-4" /> {copied ? "Link Copied!" : "Share Listing"}
     </button>
+  );
+}
+
+/** Icon row under the photos: Shortlist · Share · Directions · New tab. */
+export function QuickActions({ landId, saved, url, title, lat, lng }: { landId: string; saved: boolean; url: string; title: string; lat?: number; lng?: number }) {
+  const [on, setOn] = useState(saved);
+  const [copied, setCopied] = useState(false);
+  const [pending, start] = useTransition();
+  const toLogin = useLoginRedirect();
+  useEffect(() => setOn(saved), [saved]);
+
+  const item = "flex flex-col items-center gap-2 rounded-xl py-3 text-[13.5px] text-body transition hover:bg-mint-50 hover:text-brand";
+  const icon = "h-6 w-6";
+  const directions = lat != null && lng != null ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(title)}`;
+
+  return (
+    <div className="grid grid-cols-4 gap-2 rounded-2xl border border-line bg-white p-2">
+      <button
+        type="button"
+        disabled={pending}
+        aria-pressed={on}
+        className={`${item} ${on ? "text-brand" : ""}`}
+        onClick={() =>
+          start(async () => {
+            setOn((v) => !v);
+            const r = await toggleSaveAction(landId);
+            if (r.needLogin) {
+              setOn(saved);
+              toLogin();
+            } else if (typeof r.saved === "boolean") setOn(r.saved);
+          })
+        }
+      >
+        <Bookmark className={`${icon} ${on ? "fill-brand" : ""}`} />
+        {on ? "Shortlisted" : "Shortlist"}
+      </button>
+      <button
+        type="button"
+        className={item}
+        onClick={async () => {
+          recordShareAction(landId);
+          if (navigator.share) await navigator.share({ title, url }).catch(() => {});
+          else {
+            await navigator.clipboard.writeText(url);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1800);
+          }
+        }}
+      >
+        {copied ? <Check className={`${icon} text-brand`} /> : <Share2 className={icon} />}
+        {copied ? "Link copied" : "Share"}
+      </button>
+      <a href={directions} target="_blank" rel="noopener noreferrer" className={item}>
+        <Navigation className={icon} />
+        Directions
+      </a>
+      <a href={url} target="_blank" rel="noopener noreferrer" className={item}>
+        <ExternalLink className={icon} />
+        New tab
+      </a>
+    </div>
   );
 }
 

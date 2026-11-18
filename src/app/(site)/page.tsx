@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { Search } from "lucide-react";
 import { SearchBar } from "@/components/SearchBar";
 import { LandCard } from "@/components/LandCard";
 import { BuySellCards, ExploreLocations, FaqSection, HowItWorks, LandServices, LandTypes, ReadyBanner, SectionHead, SellBanner, WhyChoose } from "@/components/home/Sections";
@@ -34,17 +35,27 @@ export default async function HomePage() {
               Where Farmers Find the <span className="text-gradient-green">Right Value,</span>
               <br className="hidden sm:block" /> Investors Build the <span className="text-gradient-green">Right Future.</span>
             </h1>
-            <p className="mt-3 max-w-[570px] font-display text-[16px] leading-snug text-[#555] sm:text-[17px]">
-              A trusted marketplace connecting agricultural landowners with genuine investors through secure, transparent, and profitable land deals
-            </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4 lg:mt-12">
-              <Link href="/dashboard/listings/new" prefetch={false} className="btn btn-primary h-[46px] w-full rounded-lg text-[16px] shadow-[0_6px_14px_rgba(22,114,8,0.25)] sm:w-[238px]">
+              <Link href="/post-property" className="btn btn-primary h-[46px] w-full rounded-lg text-[16px] shadow-[0_6px_14px_rgba(22,114,8,0.25)] sm:w-[238px]">
                 Sell Your Land
               </Link>
               <Link href="/buy-land" className="btn h-[46px] w-full rounded-lg border border-[#d1d5db] bg-white text-[16px] text-ink shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:bg-[#fafafa] sm:w-[238px]">
                 Buy Agricultural Land
               </Link>
             </div>
+            <form action="/buy-land" method="get" role="search" className="mt-5 flex h-[50px] w-full max-w-[492px] items-center gap-2 rounded-lg border border-[#d1d5db] bg-white pl-4 pr-1.5 shadow-[0_4px_10px_rgba(0,0,0,0.08)] focus-within:border-leaf">
+              <Search className="h-5 w-5 shrink-0 text-muted" aria-hidden />
+              <input
+                type="search"
+                name="q"
+                placeholder="Search by village, taluka, district or land title…"
+                aria-label="Search land"
+                className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted"
+              />
+              <button type="submit" className="btn btn-leaf h-[38px] shrink-0 rounded-md px-4 text-[14px] font-medium">
+                Search
+              </button>
+            </form>
           </div>
           {/* mobile/tablet: image above the text; desktop: original position on the right */}
           <div className="relative order-first mb-6 lg:absolute lg:right-0 lg:top-[52px] lg:mb-0 lg:w-[61%]">

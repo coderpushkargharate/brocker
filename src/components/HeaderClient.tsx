@@ -10,28 +10,7 @@ import { logoutAction } from "@/app/actions/auth";
 import type { Role } from "@/lib/types";
 import { InstallButton } from "./Pwa";
 
-type NavItem = { href: string; label: string; short?: string; children?: { href: string; label: string; desc: string }[] };
-
-const NAV: NavItem[] = [
-  { href: "/", label: "Home" },
-  { href: "/buy-land", label: "Buy Land" },
-  { href: "/sell-land", label: "Sell Land" },
-  {
-    href: "/find-services",
-    label: "Find Services",
-    short: "Services",
-    children: [
-      { href: "/find-services", label: "All Services Near You", desc: "Suppliers, contractors, labour & more" },
-      { href: "/business-services", label: "Business Services", desc: "Building materials, JCB, borewell, garden…" },
-      { href: "/list-business", label: "List Your Business", desc: "Get enquiries from local customers" },
-      { href: "/post-requirement?type=service", label: "Post Requirement", desc: "Get quotes from verified providers" },
-      { href: "/services", label: "Land Services", desc: "Survey, NA conversion, title search" },
-    ],
-  },
-  { href: "/labour", label: "Labour & Workforce", short: "Labour" },
-  { href: "/about", label: "About Us" },
-  { href: "/contact", label: "Contact" },
-];
+import { NAV } from "@/lib/nav";
 
 type U = { name: string; role: Role; avatar?: string } | null;
 
@@ -43,7 +22,9 @@ function activeHref(path: string, role?: Role) {
   return NAV.find((n) => n.href !== "/" && path.startsWith(n.href))?.href;
 }
 
-export function HeaderClient({ user, unread }: { user: U; unread: number }) {
+export function HeaderClient({ user, unread, hidden = [] }: { user: U; unread: number; hidden?: string[] }) {
+  // menu links an admin switched off in Admin → Header Menu
+  const VISIBLE_NAV = NAV.filter((n) => n.href === "/" || !hidden.includes(n.href));
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -65,8 +46,8 @@ export function HeaderClient({ user, unread }: { user: U; unread: number }) {
 
   const roleLabel = user?.role === "admin" ? "Admin" : user?.role === "farmer" ? "Farmer" : "Buyer";
   const dash = user?.role === "admin" ? "/admin" : "/dashboard";
-  // buyer accounts can't list land, so they don't get the button
-  const postHref = user?.role === "investor" ? null : user?.role === "admin" ? "/admin/lands/new" : "/dashboard/listings/new";
+  // For now owners share details on /post-property and the office uploads the listing. Admins go straight to the upload form.
+  const postHref = user?.role === "admin" ? "/admin/lands/new" : "/post-property";
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
@@ -74,7 +55,7 @@ export function HeaderClient({ user, unread }: { user: U; unread: number }) {
         <Logo />
 
         <nav aria-label="Main" className="hidden h-full items-center gap-4 lg:flex xl:gap-6 2xl:gap-7">
-          {NAV.map((n) => {
+          {VISIBLE_NAV.map((n) => {
             const on = active === n.href;
             const cls = `relative flex h-full items-center gap-1 whitespace-nowrap text-[14.5px] font-medium transition-colors xl:text-[15.5px] ${on ? "text-brand" : "text-[#374151] hover:text-brand"}`;
             const label = n.short ? (
@@ -121,9 +102,7 @@ export function HeaderClient({ user, unread }: { user: U; unread: number }) {
         <div className="flex items-center gap-3">
           {postHref && (
             <Link href={postHref} prefetch={false} className="btn hidden h-11 rounded-lg border-2 border-brand bg-white px-3 text-[14.5px] text-brand hover:bg-mint-50 sm:inline-flex xl:px-4">
-              <Plus className="h-4 w-4" /> <span className="lg:hidden xl:inline">Post Listing</span>
-              <span className="hidden lg:inline xl:hidden">Post</span>
-              <span className="hidden rounded bg-brand px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none text-white 2xl:inline">Free</span>
+              <Plus className="h-4 w-4" /> Free Post Property
             </Link>
           )}
           {user ? (
@@ -196,7 +175,7 @@ export function HeaderClient({ user, unread }: { user: U; unread: number }) {
       {open && (
         <nav aria-label="Mobile" className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
           <div className="container-x flex flex-col py-2">
-            {NAV.map((n) => (
+            {VISIBLE_NAV.map((n) => (
               <div key={n.href}>
                 <Link href={n.href} className={`block rounded-lg px-3 py-3 text-[15px] font-medium ${active === n.href ? "bg-mint-50 text-brand" : "text-ink"}`}>
                   {n.label}
@@ -219,7 +198,7 @@ export function HeaderClient({ user, unread }: { user: U; unread: number }) {
             )}
             {postHref && (
               <Link href={postHref} prefetch={false} className="btn mt-2 h-11 border-2 border-brand bg-white text-brand">
-                <Plus className="h-4 w-4" /> Post Listing — Free
+                <Plus className="h-4 w-4" /> Free Post Property
               </Link>
             )}
             {!user && (

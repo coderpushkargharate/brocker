@@ -375,4 +375,6 @@ export interface ServiceSettings {
   helpHours: string;
   popularSearches: string[];
   popularLabourSearches: string[];
+  /** Header menu links switched off by an admin (hrefs). Undefined = defaults from lib/nav. */
+  hiddenNav?: string[];
 }

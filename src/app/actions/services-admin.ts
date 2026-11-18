@@ -6,6 +6,7 @@ import { requireUser } from "@/lib/auth";
 import { saveOne, UploadError } from "@/lib/uploads";
 import { slugify } from "@/lib/format";
 import { ratingFromDist } from "@/lib/services-seed";
+import { DEFAULT_HIDDEN_NAV, NAV } from "@/lib/nav";
 import type { DB, LeadStatus, ProfileStatus, ServiceKind, ServiceReview } from "@/lib/types";
 import type { FormState } from "./auth";
 
@@ -221,6 +222,7 @@ export async function saveServiceSettingsAction(_: FormState, fd: FormData): Pro
   await mutate((db) => {
     db.serviceSettings = [
       {
+        ...db.serviceSettings[0], // keep fields saved elsewhere (e.g. header menu on/off)
         id: "main",
         statBusinesses: str(fd, "statBusinesses", 20),
         statCategories: str(fd, "statCategories", 20),
@@ -237,4 +239,19 @@ export async function saveServiceSettingsAction(_: FormState, fd: FormData): Pro
   });
   refresh();
   return { ok: "Settings saved." };
+}
+
+/** Turn a header menu link on or off. "/" (Home) always stays on. */
+export async function setNavVisibilityAction(href: string, show: boolean) {
+  await admin();
+  if (href === "/" || !NAV.some((n) => n.href === href)) return;
+  await mutate((db) => {
+    if (!db.serviceSettings.length) return;
+    const s = db.serviceSettings[0];
+    const hidden = new Set(s.hiddenNav ?? DEFAULT_HIDDEN_NAV);
+    if (show) hidden.delete(href);
+    else hidden.add(href);
+    s.hiddenNav = [...hidden];
+  });
+  refresh();
 }

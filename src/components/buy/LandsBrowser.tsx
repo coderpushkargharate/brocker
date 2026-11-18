@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SearchX } from "lucide-react";
 import { SearchBar } from "../SearchBar";
@@ -40,16 +39,10 @@ export async function LandsBrowser({ q, basePath, title, subtitle }: { q: LandQu
         }}
       />
       <section className="relative">
-        <div className="relative h-[300px] overflow-hidden lg:h-[280px]">
-          <Image src="/images/find-hero.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/40 to-white/10" />
-          <div className="container-dash relative pt-12 lg:pt-14">
-            <h1 className="text-[30px] font-bold tracking-[-0.01em] text-ink sm:text-[34px]">{title}</h1>
-            <span className="mt-2 block h-1 w-12 rounded bg-brand" />
-            <p className="mt-6 text-[16px] text-body sm:text-[17px]">{subtitle}</p>
-          </div>
-        </div>
-        <div className="container-dash relative z-10 -mt-[72px]">
+        {/* heading kept for Google / screen readers only, banner removed */}
+        <h1 className="sr-only">{title}</h1>
+        <p className="sr-only">{subtitle}</p>
+        <div className="container-dash relative z-10 pt-6 lg:pt-8">
           <SearchBar defaults={{ district: q.district ?? "", taluka: q.taluka ?? "", type: q.type ?? "", budget: q.budget ?? "" }} />
         </div>
       </section>

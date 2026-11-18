@@ -1,4 +1,5 @@
-import { Mail, Phone, Trash2 } from "lucide-react";
+import Link from "next/link";
+import { Mail, Phone, Trash2, Upload } from "lucide-react";
 import { readDB } from "@/lib/db";
 import { timeAgo } from "@/lib/format";
 import { deleteEnquiryAction, setEnquiryStatusAction } from "@/app/actions/admin";
@@ -18,7 +19,7 @@ export default async function AdminEnquiries() {
   const list = [...(await readDB()).enquiries].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt));
   return (
     <>
-      <PageTitle title="Enquiries" sub="Messages from the contact form and service requests." />
+      <PageTitle title="Enquiries" sub="Messages from the contact form, Free Post Property submissions and service requests." />
       <div className="space-y-4">
         {list.map((e) => (
           <Box key={e.id}>
@@ -57,6 +58,11 @@ export default async function AdminEnquiries() {
               </div>
             </div>
             <p className="mt-3 whitespace-pre-line text-[14px] text-body">{e.message}</p>
+            {e.subject === "Free Post Property" && (
+              <Link href="/admin/lands/new" className="btn btn-primary mt-4 h-9 px-4 text-[13px]">
+                <Upload className="h-4 w-4" /> Upload as Listing
+              </Link>
+            )}
           </Box>
         ))}
         {list.length === 0 && <Box className="text-center text-muted">No enquiries yet.</Box>}

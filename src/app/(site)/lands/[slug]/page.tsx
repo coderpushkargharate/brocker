@@ -28,7 +28,7 @@ import { site } from "@/lib/config";
 import { Gallery } from "@/components/land/Gallery";
 import { Card, CardTitle, DocumentsGrid, LandInfo, MapCard, NearbyGrid } from "@/components/land/Parts";
 import { ReadMore } from "@/components/land/ReadMore";
-import { CallButton, InterestButton, SaveButton, ShareButtons, ViewTracker } from "@/components/LandActions";
+import { CallButton, InterestButton, QuickActions, SaveButton, ShareButtons, ViewTracker } from "@/components/LandActions";
 import { Avatar } from "@/components/Avatar";
 import { MiniLandCard } from "@/components/LandCard";
 import { ServicesPromo } from "@/components/ServicesPromo";
@@ -36,6 +36,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { Scroller } from "@/components/Scroller";
 
 type Props = { params: Promise<{ slug: string }> };
+
+// Verified Documents, Key Facts, Recent Buyer Activity, Land Highlights and Buyer Interest cards, plus the farmer's type / land managed / bio, are hidden for now. Set to true to show them again.
+const SHOW_EXTRA_CARDS = false as boolean;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -159,7 +162,10 @@ export default async function LandPage({ params }: Props) {
         </nav>
 
         <div className="mt-6 grid gap-8 lg:grid-cols-[680px_1fr]">
-          <Gallery images={land.images} title={land.title} video={land.video} landId={land.id} saved={saved.has(land.id)} verified={land.verified} />
+          <div className="min-w-0 space-y-4">
+            <Gallery images={land.images} title={land.title} video={land.video} landId={land.id} saved={saved.has(land.id)} verified={land.verified} />
+            <QuickActions landId={land.id} saved={saved.has(land.id)} url={url} title={land.title} lat={land.lat} lng={land.lng} />
+          </div>
 
           <div>
             <p className="flex items-center gap-4">
@@ -233,10 +239,12 @@ export default async function LandPage({ params }: Props) {
               <CardTitle icon={<MapPin className="h-4 w-4 fill-brand text-white" />}>Location Details</CardTitle>
               <MapCard land={land} />
             </Card>
-            <Card>
-              <CardTitle icon={<FileText className="h-4 w-4" />}>Verified Documents</CardTitle>
-              <DocumentsGrid land={land} />
-            </Card>
+            {SHOW_EXTRA_CARDS && (
+              <Card>
+                <CardTitle icon={<FileText className="h-4 w-4" />}>Verified Documents</CardTitle>
+                <DocumentsGrid land={land} />
+              </Card>
+            )}
           </div>
           <div className="space-y-6">
             <Card>
@@ -245,6 +253,7 @@ export default async function LandPage({ params }: Props) {
                 <ReadMore text={land.description} />
               </div>
             </Card>
+            {SHOW_EXTRA_CARDS && (<>
             <Card>
               <h2 className="text-[20px] font-semibold text-ink">Key Facts</h2>
               <ul className="mt-4 space-y-3.5">
@@ -282,6 +291,7 @@ export default async function LandPage({ params }: Props) {
                 Browse more land <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </Card>
+            </>)}
           </div>
         </div>
 
@@ -290,7 +300,7 @@ export default async function LandPage({ params }: Props) {
           <NearbyGrid land={land} cols={3} />
         </Card>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+        <div className={`mt-6 grid gap-6 ${SHOW_EXTRA_CARDS ? "lg:grid-cols-3" : ""}`}>
           <Card>
             <h2 className="text-[20px] font-semibold text-ink">About the Farmer</h2>
             {owner && (
@@ -312,6 +322,7 @@ export default async function LandPage({ params }: Props) {
                     </p>
                   </div>
                 </div>
+                {SHOW_EXTRA_CARDS && (<>
                 <div className="mt-4 grid grid-cols-2 border-y border-line py-3 text-center">
                   <div className="border-r border-line">
                     <p className="text-[16px] font-semibold text-ink">{owner.farmerType ?? "Farmer"}</p>
@@ -325,12 +336,14 @@ export default async function LandPage({ params }: Props) {
                 <p className="mt-4 text-[13px] italic leading-relaxed text-body">
                   &ldquo;{owner.bio ?? `${owner.name} is a ${owner.experience ?? "experienced"} farmer from ${owner.district ?? land.district}, practising ${owner.farmingType?.toLowerCase() ?? "agriculture"} with care for the land.`}&rdquo;
                 </p>
+                </>)}
                 <Link href={`/buy-land?q=${encodeURIComponent(owner.name)}`} className="btn btn-ghost mt-5 h-10 w-full text-[13px]">
                   View Farmer Profile
                 </Link>
               </>
             )}
           </Card>
+          {SHOW_EXTRA_CARDS && (<>
           <Card>
             <h2 className="text-[20px] font-semibold text-ink">Land Highlights</h2>
             <ul className="mt-5 space-y-4">
@@ -373,6 +386,7 @@ export default async function LandPage({ params }: Props) {
               Contact the Owner
             </a>
           </Card>
+          </>)}
         </div>
 
         <div id="interest" className="mt-6 grid gap-6 lg:grid-cols-[2fr_1fr]">

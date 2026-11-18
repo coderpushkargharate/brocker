@@ -425,3 +425,35 @@ export async function contactAction(_: FormState, fd: FormData): Promise<FormSta
   });
   return { ok: "Thank you! Our team will contact you within 24 hours." };
 }
+
+/** Free Post Property: the owner shares land details, the office uploads the listing. Saved as an enquiry for admins. */
+export async function postPropertyAction(_: FormState, fd: FormData): Promise<FormState> {
+  const ok = "Thank you! Our team will call you shortly and upload your property for free.";
+  const name = str(fd, "name").slice(0, 80);
+  const phone = str(fd, "phone").slice(0, 20);
+  if (isBot(fd)) return { ok };
+  if (!(await rateLimit("post-property", 5, 10 * 60))) return { error: TOO_MANY };
+  if (name.length < 2) return { error: "Please enter your name." };
+  if (!/^[+\d][\d\s-]{8,}$/.test(phone)) return { error: "Please enter a valid mobile number." };
+  const district = str(fd, "district").slice(0, 60);
+  const village = str(fd, "village").slice(0, 80);
+  if (!district || !village) return { error: "Please enter the village and district of the land." };
+  const area = str(fd, "area").slice(0, 20);
+  const lines = [
+    ["I am", str(fd, "role")],
+    ["Property type", str(fd, "type")],
+    ["Village", village],
+    ["Taluka", str(fd, "taluka")],
+    ["District", district],
+    ["Area", area ? `${area} ${str(fd, "unit")}` : ""],
+    ["Expected price", str(fd, "price")],
+    ["Details", str(fd, "message").slice(0, 1500)],
+  ]
+    .filter(([, v]) => v)
+    .map(([k, v]) => `${k}: ${v.slice(0, 1500)}`);
+  await mutate((db) => {
+    db.enquiries.push({ id: newId(), name, email: "", phone, subject: "Free Post Property", message: lines.join("\n"), status: "new", createdAt: now() });
+    for (const a of db.users.filter((u) => u.role === "admin")) notify(db, { userId: a.id, kind: "message", text: `New free property post from ${name} (${village}, ${district})`, link: "/admin/enquiries" });
+  });
+  return { ok };
+}

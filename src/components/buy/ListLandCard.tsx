@@ -34,8 +34,8 @@ export function ListLandCard({ land, owner, saved, interested }: { land: Land; o
           </h2>
           <SaveButton landId={land.id} saved={saved} variant="plain" />
         </div>
-        <p className="mt-1.5 flex items-center gap-1 text-[14.5px] text-muted">
-          <MapPin className="h-4 w-4" /> {shortPlace(land)}
+        <p className="mt-2 flex items-center gap-1.5 text-[17px] font-medium text-ink">
+          <MapPin className="h-5 w-5 shrink-0 text-leaf" /> {shortPlace(land)}
         </p>
         <dl className="mt-3 flex flex-wrap gap-x-9 gap-y-2 border-b border-line pb-4">
           <div>
@@ -43,10 +43,10 @@ export function ListLandCard({ land, owner, saved, interested }: { land: Land; o
             <dd className="text-[15.5px] font-bold text-ink">{areaLabel(land.area, land.areaUnit)}</dd>
             <dd className="text-[12px] text-muted">Total Area</dd>
           </div>
-          <div>
+          <div className="-my-1 rounded-lg bg-mint-50 px-3 py-1 ring-1 ring-[#cfe9d6]">
             <dt className="sr-only">Asking Price</dt>
-            <dd className="text-[15.5px] font-bold text-ink">{inr(land.price)}</dd>
-            <dd className="text-[12px] text-muted">Asking Price</dd>
+            <dd className="text-[21px] font-bold leading-tight text-brand">{inr(land.price)}</dd>
+            <dd className="text-[12px] font-medium text-leaf">Asking Price</dd>
           </div>
           <div>
             <dt className="sr-only">Price per Acre</dt>
