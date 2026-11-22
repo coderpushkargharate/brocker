@@ -5,6 +5,7 @@ import { Avatar } from "../Avatar";
 import { InterestButton, SaveButton } from "../LandActions";
 import { shortPlace } from "../LandCard";
 import { areaLabel, formatDate, inr, perAcre } from "@/lib/format";
+import { normalizeLandType } from "@/lib/config";
 import type { Land, PublicUser } from "@/lib/types";
 
 export function ListLandCard({ land, owner, saved, interested }: { land: Land; owner?: PublicUser; saved: boolean; interested: boolean }) {
@@ -27,9 +28,12 @@ export function ListLandCard({ land, owner, saved, interested }: { land: Land; o
 
       <div className="min-w-0 md:pl-2">
         <div className="flex items-start justify-between gap-3">
-          <h2 className="text-[21px] font-semibold leading-tight text-ink">
-            <Link href={`/lands/${land.slug}`} className="hover:text-brand">
-              {land.title}
+          <h2 className="leading-tight">
+            {/* total area is the headline instead of the land name; the name stays for screen readers */}
+            <Link href={`/lands/${land.slug}`} className="group flex flex-wrap items-baseline gap-x-2">
+              <span className="text-[26px] font-bold text-brand group-hover:underline">{areaLabel(land.area, land.areaUnit)}</span>
+              <span className="text-[17px] font-semibold text-ink">{normalizeLandType(land.landType)}</span>
+              <span className="sr-only"> – {land.title}</span>
             </Link>
           </h2>
           <SaveButton landId={land.id} saved={saved} variant="plain" />
@@ -38,11 +42,6 @@ export function ListLandCard({ land, owner, saved, interested }: { land: Land; o
           <MapPin className="h-5 w-5 shrink-0 text-leaf" /> {shortPlace(land)}
         </p>
         <dl className="mt-3 flex flex-wrap gap-x-9 gap-y-2 border-b border-line pb-4">
-          <div>
-            <dt className="sr-only">Total Area</dt>
-            <dd className="text-[15.5px] font-bold text-ink">{areaLabel(land.area, land.areaUnit)}</dd>
-            <dd className="text-[12px] text-muted">Total Area</dd>
-          </div>
           <div className="-my-1 rounded-lg bg-mint-50 px-3 py-1 ring-1 ring-[#cfe9d6]">
             <dt className="sr-only">Asking Price</dt>
             <dd className="text-[21px] font-bold leading-tight text-brand">{inr(land.price)}</dd>

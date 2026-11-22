@@ -81,6 +81,16 @@ export function BuySellCards() {
 
 const SERVICE_ICONS = [Map, Drill, UserRound, Fence, FileSearch, FileText];
 
+// one soft colour per service card: card tint, border, top strip, icon tile
+const SERVICE_COLORS = [
+  { card: "from-[#ecfdf3] to-white border-[#bbf7d0]", bar: "bg-[#16a34a]", icon: "bg-[#16a34a] text-white" },
+  { card: "from-[#eff6ff] to-white border-[#bfdbfe]", bar: "bg-[#2563eb]", icon: "bg-[#2563eb] text-white" },
+  { card: "from-[#fff7ed] to-white border-[#fed7aa]", bar: "bg-[#ea580c]", icon: "bg-[#ea580c] text-white" },
+  { card: "from-[#faf5ff] to-white border-[#e9d5ff]", bar: "bg-[#9333ea]", icon: "bg-[#9333ea] text-white" },
+  { card: "from-[#fefce8] to-white border-[#fde68a]", bar: "bg-[#ca8a04]", icon: "bg-[#ca8a04] text-white" },
+  { card: "from-[#f0fdfa] to-white border-[#99f6e4]", bar: "bg-[#0d9488]", icon: "bg-[#0d9488] text-white" },
+];
+
 export function LandServices() {
   return (
     <section aria-labelledby="services-h">
@@ -92,10 +102,15 @@ export function LandServices() {
       <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((s, i) => {
           const Icon = SERVICE_ICONS[i];
+          const c = SERVICE_COLORS[i % SERVICE_COLORS.length];
           return (
             <li key={s.slug}>
-              <Link href={`/services#${s.slug}`} className="block h-full rounded-2xl border border-[#dcefe3] bg-gradient-to-b from-white to-[#f1f9f4] p-7 transition hover:shadow-soft">
-                <span className="icon-tile h-14 w-14 text-sea">
+              <Link
+                href={`/services#${s.slug}`}
+                className={`relative block h-full overflow-hidden rounded-2xl border bg-gradient-to-b p-7 transition hover:-translate-y-0.5 hover:shadow-soft ${c.card}`}
+              >
+                <span className={`absolute inset-x-0 top-0 h-1 ${c.bar}`} aria-hidden />
+                <span className={`flex h-14 w-14 items-center justify-center rounded-xl shadow-sm ${c.icon}`}>
                   <Icon className="h-6 w-6" />
                 </span>
                 <h3 className="mt-8 text-[19px] font-semibold leading-snug text-ink">{s.title.replace("& Government", "& Government")}</h3>

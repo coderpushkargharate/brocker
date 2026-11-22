@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
+  Calculator,
   Check,
   CheckCircle2,
   Droplet,
@@ -24,12 +25,14 @@ import { getCurrentUser, toPublic } from "@/lib/auth";
 import { readDB } from "@/lib/db";
 import { getLandBySlug, similarLands } from "@/lib/lands";
 import { areaLabel, areaShort, inr, perAcre, timeAgo } from "@/lib/format";
-import { site } from "@/lib/config";
+import { normalizeLandType, site } from "@/lib/config";
 import { Gallery } from "@/components/land/Gallery";
 import { Card, CardTitle, DocumentsGrid, LandInfo, MapCard, NearbyGrid } from "@/components/land/Parts";
 import { ReadMore } from "@/components/land/ReadMore";
+import { StampDutyCalculator } from "@/components/land/StampDutyCalculator";
 import { CallButton, InterestButton, QuickActions, SaveButton, ShareButtons, ViewTracker } from "@/components/LandActions";
 import { Avatar } from "@/components/Avatar";
+import { Img } from "@/components/Img";
 import { MiniLandCard } from "@/components/LandCard";
 import { ServicesPromo } from "@/components/ServicesPromo";
 import { JsonLd } from "@/components/JsonLd";
@@ -39,6 +42,17 @@ type Props = { params: Promise<{ slug: string }> };
 
 // Verified Documents, Key Facts, Recent Buyer Activity, Land Highlights and Buyer Interest cards, plus the farmer's type / land managed / bio, are hidden for now. Set to true to show them again.
 const SHOW_EXTRA_CARDS = false as boolean;
+
+// our other services, shown next to "About the Farmer" and filtered to the land's district
+const biz = (cat: string) => (d: string) => `/business-services?category=${cat}&district=${encodeURIComponent(d)}#results`;
+const OTHER_SERVICES = [
+  { label: "JCB & Machinery", image: "/images/svc/cat-jcb.jpg", href: biz("jcb-machinery") },
+  { label: "Borewell & Water", image: "/images/svc/cat-borewell.jpg", href: biz("borewell-water") },
+  { label: "Labour", image: "/images/svc/cat-labour.jpg", href: (d: string) => `/labour?district=${encodeURIComponent(d)}` },
+  { label: "Contractor", image: "/images/svc/cat-contractor.jpg", href: biz("contractor-architect") },
+  { label: "Building Materials", image: "/images/svc/cat-building.jpg", href: biz("building-material") },
+  { label: "Garden & Landscaping", image: "/images/svc/cat-garden.jpg", href: biz("garden-space") },
+];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -172,17 +186,20 @@ export default async function LandPage({ params }: Props) {
               <span className="chip rounded bg-[#dcfce7] text-[12px] font-bold text-[#166534]">{land.status === "active" ? "ACTIVE LISTING" : land.status.toUpperCase()}</span>
               <span className="text-[13px] text-muted">ID: {land.code}</span>
             </p>
-            <h1 className="mt-3 text-[30px] font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[38px]">{land.title}</h1>
+            {/* total area is the headline instead of the land name; the name stays for screen readers */}
+            <h1 className="mt-3 flex flex-wrap items-baseline gap-x-3 leading-tight tracking-[-0.02em]">
+              <span className="text-[34px] font-bold text-brand sm:text-[44px]">{areaLabel(land.area, land.areaUnit)}</span>
+              <span className="text-[20px] font-semibold text-ink sm:text-[24px]">{normalizeLandType(land.landType)}</span>
+              <span className="sr-only"> – {land.title}</span>
+            </h1>
             <p className="mt-2 flex items-center gap-1.5 text-[15px] text-body">
               <MapPin className="h-4 w-4 fill-[#ef4444] text-white" /> {land.village === land.taluka ? land.village : `${land.village}, ${land.taluka}`}, {land.district}, {land.state}
             </p>
 
-            <dl className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <dl className="mt-6 grid grid-cols-2 gap-2.5">
               {[
-                [areaLabel(land.area, land.areaUnit), "Total Area"],
                 [inr(land.price), "Asking Price"],
                 [inr(perAcre(land.price, land.area)), "Price per Acre", "/ Acre"],
-                [land.landType, "Land Type"],
               ].map(([v, k, suf]) => (
                 <div key={k} className="rounded-xl border border-line bg-white px-3.5 py-3">
                   <dd className="text-[17px] font-bold text-ink xl:text-[19px]">
@@ -300,15 +317,20 @@ export default async function LandPage({ params }: Props) {
           <NearbyGrid land={land} cols={3} />
         </Card>
 
-        <div className={`mt-6 grid gap-6 ${SHOW_EXTRA_CARDS ? "lg:grid-cols-3" : ""}`}>
-          <Card>
-            <h2 className="text-[20px] font-semibold text-ink">About the Farmer</h2>
+        <Card className="mt-6">
+          <CardTitle icon={<Calculator className="h-4 w-4" />}>Stamp Duty &amp; Registration Calculator</CardTitle>
+          <StampDutyCalculator price={land.price} district={land.district} />
+        </Card>
+
+        <div className={`mt-6 grid gap-6 ${SHOW_EXTRA_CARDS ? "lg:grid-cols-3" : "lg:grid-cols-[1fr_2fr]"}`}>
+          <Card className="!p-5">
+            <h2 className="text-[17px] font-semibold text-ink">About the Farmer</h2>
             {owner && (
               <>
-                <div className="mt-5 flex items-center gap-4">
-                  <Avatar src={owner.avatar} name={owner.name} size={60} />
-                  <div>
-                    <p className="text-[17px] font-semibold text-ink">{owner.name}</p>
+                <div className="mt-4 flex items-center gap-3">
+                  <Avatar src={owner.avatar} name={owner.name} size={48} />
+                  <div className="min-w-0">
+                    <p className="text-[15.5px] font-semibold text-ink">{owner.name}</p>
                     <p className="flex items-center gap-1 text-[13px] text-muted">
                       <MapPin className="h-3.5 w-3.5 fill-[#ef4444] text-white" /> {owner.village ?? land.village}, {owner.district ?? land.district}, {owner.state ?? land.state}
                     </p>
@@ -337,12 +359,38 @@ export default async function LandPage({ params }: Props) {
                   &ldquo;{owner.bio ?? `${owner.name} is a ${owner.experience ?? "experienced"} farmer from ${owner.district ?? land.district}, practising ${owner.farmingType?.toLowerCase() ?? "agriculture"} with care for the land.`}&rdquo;
                 </p>
                 </>)}
-                <Link href={`/buy-land?q=${encodeURIComponent(owner.name)}`} className="btn btn-ghost mt-5 h-10 w-full text-[13px]">
+                <Link href={`/buy-land?q=${encodeURIComponent(owner.name)}`} className="btn btn-ghost mt-4 h-9 w-full text-[13px]">
                   View Farmer Profile
                 </Link>
               </>
             )}
           </Card>
+          {!SHOW_EXTRA_CARDS && (
+            <Card className="!p-5">
+              <CardTitle
+                extra={
+                  <Link href="/find-services" className="flex items-center gap-1 text-[13px] font-medium text-brand hover:underline">
+                    View all <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                }
+              >
+                <span className="text-[17px]">Services near this land</span>
+              </CardTitle>
+              <p className="mt-0.5 text-[13px] text-muted">Verified providers in {land.district} – call or WhatsApp directly.</p>
+              <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
+                {OTHER_SERVICES.map((s) => (
+                  <li key={s.label}>
+                    <Link href={s.href(land.district)} className="group block text-center">
+                      <span className="relative block aspect-square overflow-hidden rounded-xl border border-line">
+                        <Img src={s.image} alt="" fill sizes="120px" className="object-cover transition-transform group-hover:scale-105" />
+                      </span>
+                      <span className="mt-1.5 block text-[12px] font-medium leading-tight text-ink group-hover:text-brand">{s.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
           {SHOW_EXTRA_CARDS && (<>
           <Card>
             <h2 className="text-[20px] font-semibold text-ink">Land Highlights</h2>

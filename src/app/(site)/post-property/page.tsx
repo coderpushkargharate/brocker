@@ -5,6 +5,7 @@ import { publicLands } from "@/lib/lands";
 import { areaShort, timeAgo } from "@/lib/format";
 import { site } from "@/lib/config";
 import { PostPropertyForm } from "@/components/PostPropertyForm";
+import { WhatsAppIcon } from "@/components/services/Actions";
 
 export const metadata: Metadata = {
   title: "Free Post Property – Sell Your Land Faster",
@@ -17,6 +18,20 @@ const STEPS = [
   { icon: PhoneCall, t: "Our team calls you", d: "We confirm the details, photos and documents with you." },
   { icon: ShieldCheck, t: "We upload your listing", d: "Your land goes live and buyers start contacting you." },
 ];
+
+// opens a WhatsApp chat with our number, pre-filled with the details we need from the seller
+const WA_TEXT = `Hello ${site.name}, I want to sell my land. Here are the details:
+
+Name:
+Mobile:
+Village / Taluka / District:
+Land Type (Agriculture / Plot / Farmhouse):
+Area (Acres / Guntha):
+Expected Price:
+7/12 available (Yes/No):
+
+I will also share photos and location.`;
+const WA_LINK = `${site.whatsapp}${site.whatsapp.includes("?") ? "&" : "?"}text=${encodeURIComponent(WA_TEXT)}`;
 
 // first letter + stars, so other sellers stay private
 const mask = (n: string) => (n ? `${n[0]}${"*".repeat(Math.min(Math.max(n.length - 1, 3), 6))}` : "Seller");
@@ -37,9 +52,20 @@ export default async function PostPropertyPage() {
             <span className="text-gradient-green">Faster Through {site.name}</span>
           </h1>
           <p className="mt-4 text-[17px] text-body sm:text-[19px]">Connect directly with genuine buyers – 100% free</p>
-          <a href="#post-form" className="btn btn-primary mt-8 h-12 rounded-full px-10 text-[16px] shadow-[0_6px_14px_rgba(22,114,8,0.25)]">
-            List your Land Now
+          <a
+            href={WA_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary mt-8 h-12 rounded-full px-10 text-[16px] shadow-[0_6px_14px_rgba(22,114,8,0.25)]"
+          >
+            <WhatsAppIcon className="h-5 w-5" /> List your Land Now
           </a>
+          <p className="mt-3 text-[13.5px] text-muted">
+            Send your land details on WhatsApp, or{" "}
+            <a href="#post-form" className="font-medium text-brand underline">
+              fill the form below
+            </a>
+          </p>
 
           {recent.length > 0 && (
             <>
