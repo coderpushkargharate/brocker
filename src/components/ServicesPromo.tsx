@@ -2,12 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const SERVICES = [
-  { slug: "land-survey", short: "Land Survey & Govt Apps", title: "Land Survey & Government Applications", text: "Private land surveys and government form filing.", icon: "/images/svc-1.png" },
-  { slug: "borewell-setup", short: "Borewell Setup", title: "Borewell Setup", text: "Borewell installation and setup services.", icon: "/images/svc-2.png" },
-  { slug: "contractor-network", short: "Contractor Network", title: "Contractor Network", text: "Connect with trusted contractors for your land needs.", icon: "/images/svc-3.png" },
-  { slug: "compound-wall", short: "Compound Wall", title: "Compound Wall Construction", text: "Secure your land with compound wall solutions.", icon: "/images/svc-4.png" },
-  { slug: "title-search", short: "Title Search & Registration", title: "Title Search & Land Registration", text: "Title verification, document registration and land records assistance.", icon: "/images/svc-5.png" },
-  { slug: "na-conversion", short: "NA Conversion", title: "NA Conversion", text: "Assistance with Non-Agricultural (NA) land conversion.", icon: "/images/svc-6.png" },
+  { slug: "land-survey", short: "Land Mojani & Govt Application", title: "Land Mojani And Government Application", text: "Land measurement (Mojani) and government application filing.", icon: "/images/svc-1.png" },
+  { slug: "borewell-setup", short: "Water Search & Borewell", title: "Water Search and Borewell", text: "Ground water survey, borewell drilling and pump setup.", icon: "/images/svc-2.png" },
+  { slug: "title-search", short: "Land Title Search & Registration", title: "Land Title Search and Registration", text: "Title verification, document registration and land records assistance.", icon: "/images/svc-5.png" },
 ];
 
 const PILLS = [

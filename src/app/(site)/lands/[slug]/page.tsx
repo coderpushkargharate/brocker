@@ -29,6 +29,7 @@ import { normalizeLandType, site } from "@/lib/config";
 import { Gallery } from "@/components/land/Gallery";
 import { Card, CardTitle, DocumentsGrid, LandInfo, MapCard, NearbyGrid } from "@/components/land/Parts";
 import { ReadMore } from "@/components/land/ReadMore";
+import { ServiceBanners } from "@/components/ServiceBanners";
 import { StampDutyCalculator } from "@/components/land/StampDutyCalculator";
 import { CallButton, InterestButton, QuickActions, SaveButton, ShareButtons, ViewTracker } from "@/components/LandActions";
 import { Avatar } from "@/components/Avatar";
@@ -270,6 +271,7 @@ export default async function LandPage({ params }: Props) {
                 <ReadMore text={land.description} />
               </div>
             </Card>
+            <ServiceBanners />
             {SHOW_EXTRA_CARDS && (<>
             <Card>
               <h2 className="text-[20px] font-semibold text-ink">Key Facts</h2>

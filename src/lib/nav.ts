@@ -21,6 +21,7 @@ export const NAV: NavItem[] = [
   },
   { href: "/labour", label: "Labour & Workforce", short: "Labour" },
   { href: "/stamp-duty-calculator", label: "Stamp Duty Calculator", short: "Stamp Duty" },
+  { href: "/government-portals", label: "Government Portals", short: "Govt Links" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ];

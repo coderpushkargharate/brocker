@@ -8,18 +8,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Land Services – Survey, NA Conversion, Title Search, Borewell",
-  description: "Complete land solutions in one place: land survey & government applications, borewell setup, contractor network, compound wall construction, title search & registration and NA conversion.",
+  title: "Land Services – Mojani, Water Search & Borewell, Title Search",
+  description: "Complete land solutions in one place: land Mojani & government applications, water search & borewell, and land title search & registration.",
   alternates: { canonical: "/services" },
 };
 
 const MORE: Record<string, string> = {
-  "land-survey": "Licensed surveyors measure your land boundaries and prepare survey maps. We also file government applications such as 7/12 mutation, demarcation (Mojani) and record corrections on your behalf.",
+  "land-survey": "Government Mojani (land measurement) and private surveys to fix your land boundaries. We also file government applications such as 7/12 mutation, ferfar and record corrections on your behalf.",
   "borewell-setup": "Hydro-geological water survey, borewell drilling, casing, pump installation and electrical connection — handled end-to-end by verified vendors.",
-  "contractor-network": "Access trusted contractors for land levelling, farm roads, drip irrigation, fencing, farmhouses and polyhouses with transparent quotes.",
-  "compound-wall": "Protect your land with stone, brick or precast compound walls and gates. Get site visits and fixed-price estimates.",
   "title-search": "30-year title search, encumbrance checks, sale deed drafting and registration support at the sub-registrar office.",
-  "na-conversion": "Complete assistance for converting agricultural land to Non-Agricultural (NA) use, including zone certificates, applications and follow-ups.",
 };
 
 export default function ServicesPage() {

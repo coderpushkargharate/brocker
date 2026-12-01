@@ -8,8 +8,6 @@ import {
   Crosshair,
   Drill,
   FileSearch,
-  FileText,
-  Fence,
   Handshake,
   Lock,
   Map,
@@ -19,7 +17,6 @@ import {
   Tractor,
   TreePine,
   User,
-  UserRound,
   Users,
   FileCheck2,
 } from "lucide-react";
@@ -79,7 +76,7 @@ export function BuySellCards() {
   );
 }
 
-const SERVICE_ICONS = [Map, Drill, UserRound, Fence, FileSearch, FileText];
+const SERVICE_ICONS = [Map, Drill, FileSearch];
 
 // one soft colour per service card: card tint, border, top strip, icon tile
 const SERVICE_COLORS = [

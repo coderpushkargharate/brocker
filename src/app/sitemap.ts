@@ -28,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/contact", 0.5, "monthly"],
     ["/faq", 0.5, "monthly"],
     ["/stamp-duty-calculator", 0.6, "monthly"],
+    ["/government-portals", 0.6, "monthly"],
     ["/blog", 0.7, "weekly"],
     ["/install", 0.3, "yearly"],
     ["/privacy-policy", 0.2, "yearly"],
