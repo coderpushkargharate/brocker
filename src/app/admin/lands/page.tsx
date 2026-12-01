@@ -118,14 +118,14 @@ export default async function AdminLands({ searchParams }: { searchParams: Promi
                     </td>
                     <td className="py-3 pr-3">
                       <form action={toggleLandFlagAction.bind(null, l.id, "verified")}>
-                        <button className={`chip ${l.verified ? "bg-[#dcfce7] text-[#166534]" : "bg-[#f3f4f6] text-muted"}`} title="Toggle verified">
+                        <button className={`chip ${l.verified ? "bg-[#dcfce7] text-[#166534]" : "bg-[#f1f5f9] text-muted"}`} title="Toggle verified">
                           <CheckCircle2 className="h-3.5 w-3.5" /> {l.verified ? "Yes" : "No"}
                         </button>
                       </form>
                     </td>
                     <td className="py-3 pr-3">
                       <form action={toggleLandFlagAction.bind(null, l.id, "featured")}>
-                        <button className={`chip ${l.featured ? "bg-[#fef3c7] text-[#92400e]" : "bg-[#f3f4f6] text-muted"}`} title="Toggle featured">
+                        <button className={`chip ${l.featured ? "bg-[#fef3c7] text-[#92400e]" : "bg-[#f1f5f9] text-muted"}`} title="Toggle featured">
                           <Star className={`h-3.5 w-3.5 ${l.featured ? "fill-current" : ""}`} /> {l.featured ? "Yes" : "No"}
                         </button>
                       </form>

@@ -5,28 +5,29 @@
   --font-display: var(--font-raleway), var(--font-jakarta), ui-sans-serif, sans-serif;
   --font-hand: var(--font-kalam), cursive;
 
-  --color-brand: #167208;
-  --color-brand-600: #12600a;
-  --color-brand-700: #0e4d06;
-  --color-leaf: #2e7d32;
-  --color-accent: #0a9a1c;
-  --color-lime: #a3f046;
-  --color-forest: #003313;
-  --color-pine: #054333;
-  --color-mint: #eaf6ee;
-  --color-mint-50: #f4faf5;
-  --color-sea: #23735c;
-  --color-match: #dcf3e8;
-  --color-cream: #faf4e8;
-  --color-gold: #7a5300;
-  --color-ink: #0b1229;
-  --color-body: #4b5563;
-  --color-muted: #6b7280;
-  --color-line: #e5e7eb;
-  --color-page: #f9f9f9;
+  /* "Fresh Teal & Saffron" palette: deep teal + saffron amber on clean slate-white */
+  --color-brand: #0f6e5c; /* deep teal – primary buttons, links, logo */
+  --color-brand-600: #0b5a4b;
+  --color-brand-700: #08473b;
+  --color-leaf: #0e8a6f; /* brighter teal – secondary actions, prices */
+  --color-accent: #f59e0b; /* saffron – highlights, CTAs */
+  --color-lime: #fbbf24; /* bright saffron – on dark backgrounds */
+  --color-forest: #0b2e28; /* footer / dark panels */
+  --color-pine: #0f3d35;
+  --color-mint: #e3f4ef; /* soft tint behind icons */
+  --color-mint-50: #f3faf8;
+  --color-sea: #1f7a68;
+  --color-match: #d5eee7;
+  --color-cream: #fff8ec;
+  --color-gold: #b45309; /* readable amber text */
+  --color-ink: #0f172a; /* headings */
+  --color-body: #475569; /* body text */
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-page: #f8fafc;
 
-  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.05);
-  --shadow-soft: 0 8px 30px rgba(16, 24, 40, 0.08);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.1);
 }
 
 html {
@@ -80,13 +81,23 @@ body {
   }
   .btn-primary:hover {
     background: var(--color-brand-600);
+    box-shadow: 0 4px 14px rgba(15, 110, 92, 0.28);
   }
   .btn-leaf {
     background: var(--color-leaf);
     color: #fff;
   }
   .btn-leaf:hover {
-    background: #276b2b;
+    background: #0b7560;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+    color: #3b2003;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+  }
+  .btn-gold:hover {
+    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
   }
   .btn-outline {
     background: #fff;
@@ -99,24 +110,24 @@ body {
   .btn-ghost {
     background: #fff;
     color: var(--color-ink);
-    border: 1px solid #d1d5db;
+    border: 1px solid #cbd5e1;
   }
   .btn-ghost:hover {
-    background: #f9fafb;
+    background: var(--color-mint-50);
   }
   .btn-dark {
-    background: #1f2937;
+    background: var(--color-forest);
     color: #fff;
   }
   .btn-dark:hover {
-    background: #111827;
+    background: #071f1b;
   }
   .eyebrow {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--color-brand);
+    color: var(--color-gold); /* amber, dark enough to read on white */
   }
   .h2 {
     font-size: 26px;
@@ -128,8 +139,8 @@ body {
   .input {
     width: 100%;
     height: 42px;
-    border: 1px solid #e5e7eb;
-    background: #f9fafb;
+    border: 1px solid var(--color-line);
+    background: #f8fafc;
     border-radius: 8px;
     padding: 0 14px;
     font-size: 15px;
@@ -139,7 +150,7 @@ body {
   }
   .input:focus {
     border-color: var(--color-leaf);
-    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+    box-shadow: 0 0 0 3px rgba(15, 110, 92, 0.16);
     background: #fff;
   }
   textarea.input {
@@ -150,7 +161,7 @@ body {
     display: block;
     font-size: 13px;
     font-weight: 500;
-    color: #1f2937;
+    color: #2a1f18;
     margin-bottom: 6px;
   }
   .chip {
@@ -180,7 +191,7 @@ body {
 }
 
 .text-gradient-green {
-  background: linear-gradient(90deg, #048a19 0%, #13b324 100%);
+  background: linear-gradient(90deg, #0f6e5c 0%, #14a37f 55%, #f59e0b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -242,7 +253,7 @@ input[type="radio"].check {
 .prose-agri {
   font-size: 17px;
   line-height: 1.75;
-  color: #1f2937;
+  color: #2a1f18;
   overflow-wrap: anywhere;
 }
 .prose-agri > * + * {
@@ -314,14 +325,14 @@ input[type="radio"].check {
   color: var(--color-muted);
 }
 .prose-agri code {
-  background: #f3f4f6;
+  background: #f4efe8;
   border-radius: 6px;
   padding: 2px 6px;
   font-size: 0.9em;
 }
 .prose-agri pre {
-  background: #0b1229;
-  color: #e5e7eb;
+  background: #0f172a;
+  color: #e2e8f0;
   border-radius: 12px;
   padding: 16px;
   overflow-x: auto;
@@ -360,7 +371,7 @@ input[type="radio"].check {
 .legal li {
   font-size: 15.5px;
   line-height: 1.75;
-  color: #374151;
+  color: #334155;
 }
 .legal p + p,
 .legal h2 + p,

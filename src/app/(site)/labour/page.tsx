@@ -75,10 +75,10 @@ export default async function LabourPage({ searchParams }: Props) {
         }}
       />
       {/* hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#eef6f0] to-white">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#eef8f5] to-white">
         <div className="absolute inset-y-0 right-0 hidden w-[48%] lg:block">
           <Image src="/images/svc/hero-labour.jpg" alt="" fill priority sizes="48vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f0f7f2] via-[#f0f7f2]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f1f9f7] via-[#f1f9f7]/30 to-transparent" />
         </div>
         <div className="container-dash relative py-8 lg:py-10">
           <span className="inline-block rounded-lg bg-brand px-3 py-1.5 text-[12.5px] font-bold uppercase tracking-wide text-white">{site.name} • Labour &amp; Workforce</span>
@@ -134,7 +134,7 @@ export default async function LabourPage({ searchParams }: Props) {
             </span>
           </Link>
         ))}
-        <div className="rounded-2xl border border-[#cfe8d6] bg-mint-50 p-4 sm:col-span-2 xl:col-span-1">
+        <div className="rounded-2xl border border-[#c8e6de] bg-mint-50 p-4 sm:col-span-2 xl:col-span-1">
           <h2 className="flex items-center gap-2 text-[18px] font-bold text-ink">
             <ClipboardList className="h-6 w-6 text-brand" /> Post Your Requirement
           </h2>
@@ -206,7 +206,7 @@ export default async function LabourPage({ searchParams }: Props) {
                   </li>
                 ))}
                 {jobs.length === 0 && (
-                  <li className="rounded-2xl border border-dashed border-[#d1d5db] bg-white p-10 text-center">
+                  <li className="rounded-2xl border border-dashed border-[#cbd5e1] bg-white p-10 text-center">
                     <BriefcaseBusiness className="mx-auto h-10 w-10 text-muted" />
                     <p className="mt-3 text-[17px] font-semibold text-ink">No open work requirements right now</p>
                     <p className="mt-1 text-[14px] text-body">Register your profile so customers can find and call you directly.</p>
@@ -267,7 +267,7 @@ export default async function LabourPage({ searchParams }: Props) {
                     <WorkerCard key={w.id} w={w} saved={saved.has(w.id)} />
                   ))}
                   {items.length === 0 && (
-                    <div className="rounded-2xl border border-dashed border-[#d1d5db] bg-white p-12 text-center">
+                    <div className="rounded-2xl border border-dashed border-[#cbd5e1] bg-white p-12 text-center">
                       <SearchX className="mx-auto h-10 w-10 text-muted" />
                       <p className="mt-3 text-[17px] font-semibold text-ink">No workers match your filters</p>
                       <p className="mt-1 text-[14px] text-body">Try another area or skill — or post your requirement and workers will contact you.</p>

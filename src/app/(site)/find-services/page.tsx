@@ -72,7 +72,7 @@ export default async function FindServicesPage({ searchParams }: Props) {
       <section className="relative overflow-hidden bg-gradient-to-b from-[#eaf4ec] to-white">
         <div className="absolute inset-y-0 right-0 hidden w-[50%] md:block">
           <Image src="/images/svc/hero-business.jpg" alt="" fill priority sizes="50vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#edf6ef] via-[#edf6ef]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f3faf8] via-[#f3faf8]/40 to-transparent" />
         </div>
         <div className="container-x relative py-6 sm:py-8">
           <HubLocation q={q} />
@@ -105,7 +105,7 @@ export default async function FindServicesPage({ searchParams }: Props) {
             </li>
           ))}
           <li>
-            <Link href="/post-requirement" className="flex h-full flex-col justify-between rounded-2xl border border-[#cfe8d6] bg-mint-50 p-4 hover:shadow-soft">
+            <Link href="/post-requirement" className="flex h-full flex-col justify-between rounded-2xl border border-[#c8e6de] bg-mint-50 p-4 hover:shadow-soft">
               <span className="flex min-w-0 gap-3">
                 <ClipboardList className="h-9 w-9 shrink-0 text-brand" />
                 <span>
@@ -138,7 +138,7 @@ export default async function FindServicesPage({ searchParams }: Props) {
             <ProviderRow key={r.item.id} kind={r.kind} item={r.item} saved={saved.has(r.item.id)} />
           ))}
           {shown.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-[#d1d5db] bg-white p-10 text-center">
+            <div className="rounded-2xl border border-dashed border-[#cbd5e1] bg-white p-10 text-center">
               <SearchX className="mx-auto h-10 w-10 text-muted" />
               <p className="mt-3 text-[17px] font-semibold text-ink">{q.saved === "1" ? (user ? "You have not saved any providers yet" : "Log in to see your saved providers") : "No providers match your search"}</p>
               <Link href={q.saved === "1" && !user ? "/login?next=/find-services?saved=1" : "/post-requirement"} className="btn btn-primary mt-5 h-10 px-6 text-[14px]">

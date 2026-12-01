@@ -11,7 +11,7 @@ import { Pagination } from "@/components/buy/Pagination";
 export const metadata = { title: "Blog" };
 
 const PAGE = 20;
-const CHIP = { draft: "bg-[#f3f4f6] text-[#374151]", scheduled: "bg-[#dbeafe] text-[#1e40af]", published: "bg-[#dcfce7] text-[#166534]" };
+const CHIP = { draft: "bg-[#f1f5f9] text-[#334155]", scheduled: "bg-[#dbeafe] text-[#1e40af]", published: "bg-[#dcfce7] text-[#166534]" };
 
 type Props = { searchParams: Promise<{ status?: string; category?: string; q?: string; sort?: string; page?: string }> };
 

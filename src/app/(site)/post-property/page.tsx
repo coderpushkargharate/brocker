@@ -45,7 +45,7 @@ export default async function PostPropertyPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#f1f9f4] to-white">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#f3faf8] to-white">
         <div className="container-x py-14 text-center sm:py-20">
           <h1 className="font-display text-[34px] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[52px]">
             Sell Your Land <br className="hidden sm:block" />

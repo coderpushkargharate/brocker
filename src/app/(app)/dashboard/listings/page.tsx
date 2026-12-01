@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "My Land Listings" };
 
 const CHIP: Record<string, string> = {
   active: "bg-[#dcfce7] text-[#166534]",
-  draft: "bg-[#f3f4f6] text-[#374151]",
+  draft: "bg-[#f1f5f9] text-[#334155]",
   pending: "bg-[#fef3c7] text-[#92400e]",
   rejected: "bg-[#fee2e2] text-[#991b1b]",
   sold: "bg-[#dbeafe] text-[#1e40af]",
@@ -63,7 +63,7 @@ export default async function ListingsPage() {
                 <p className="mt-1 text-[14px] text-ink">
                   {areaLabel(l.area, l.areaUnit)} • <b>{l.price ? inr(l.price) : "No price"}</b> • Updated {formatDate(l.updatedAt)}
                 </p>
-                <p className="mt-2 flex flex-wrap gap-4 text-[13px] text-[#374151]">
+                <p className="mt-2 flex flex-wrap gap-4 text-[13px] text-[#334155]">
                   <span className="flex items-center gap-1">
                     <Eye className="h-4 w-4" /> {l.stats.views} views
                   </span>

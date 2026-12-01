@@ -33,7 +33,7 @@ function RecoCard({ land, saved }: { land: Land; saved: boolean }) {
           </Link>
         </h3>
         <p className="mt-1 flex items-center gap-1 text-[14px] text-body">
-          <MapPin className="h-4 w-4 fill-[#6b7280] text-white" /> {land.taluka}, {land.district}, {land.state}
+          <MapPin className="h-4 w-4 fill-[#64748b] text-white" /> {land.taluka}, {land.district}, {land.state}
         </p>
         <div className="mt-3 flex items-center justify-between">
           <span className="text-[17px] font-semibold text-ink">{areaLabel(land.area, land.areaUnit)}</span>
@@ -41,7 +41,7 @@ function RecoCard({ land, saved }: { land: Land; saved: boolean }) {
         </div>
         <div className="mt-1 flex items-center justify-between">
           <span className="text-[13px] text-body">{inr(perAcre(land.price, land.area))} per Acre</span>
-          <span className="chip bg-[#e8f6ee] font-medium text-sea">{land.landType}</span>
+          <span className="chip bg-[#e3f4ef] font-medium text-sea">{land.landType}</span>
         </div>
         <Link href={`/lands/${land.slug}`} className="btn btn-outline mt-4 h-10 w-full text-[16px]">
           View Details
@@ -56,7 +56,7 @@ function MiniRow({ land, right }: { land: Land; right?: React.ReactNode }) {
     <div className="flex gap-4 rounded-xl border border-line p-4 shadow-card">
       <Link href={`/lands/${land.slug}`} className="relative h-[90px] w-[110px] shrink-0 overflow-hidden rounded-lg">
         <Img src={land.images[0] || FALLBACK_LAND_IMAGE} alt={land.title} fill sizes="120px" className="object-cover" />
-        <span className="absolute left-1/2 top-2 -translate-x-1/2 rounded bg-[#7ed957] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">{land.status === "active" ? "Active" : land.status}</span>
+        <span className="absolute left-1/2 top-2 -translate-x-1/2 rounded bg-[#fbbf24] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">{land.status === "active" ? "Active" : land.status}</span>
       </Link>
       <div className="min-w-0 flex-1">{right}</div>
     </div>
@@ -125,7 +125,7 @@ export async function InvestorDashboard({ user }: { user: PublicUser }) {
                       </span>
                     </div>
                     <p className="mt-2 flex items-center gap-1 text-[13px] text-body">
-                      <MapPin className="h-3.5 w-3.5 fill-[#d1d5db] text-white" /> {l.taluka}, {l.district}, {l.state}
+                      <MapPin className="h-3.5 w-3.5 fill-[#cbd5e1] text-white" /> {l.taluka}, {l.district}, {l.state}
                     </p>
                     <p className="mt-2 flex flex-wrap items-center gap-x-2 text-[12px] text-ink">
                       {areaLabel(l.area)} <span className="h-3 w-px bg-line" /> <b>{inr(l.price)}</b> <span className="text-muted">{inr(perAcre(l.price, l.area))} per Acre</span>
@@ -157,7 +157,7 @@ export async function InvestorDashboard({ user }: { user: PublicUser }) {
                         <StatusPill status={i.status} investor />
                       </div>
                       <p className="mt-1 flex items-center gap-1 text-[13px] text-body">
-                        <MapPin className="h-3.5 w-3.5 fill-[#d1d5db] text-white" /> {l.taluka}, {l.district}, {l.state}
+                        <MapPin className="h-3.5 w-3.5 fill-[#cbd5e1] text-white" /> {l.taluka}, {l.district}, {l.state}
                       </p>
                       <p className="mt-1 text-[12px] text-ink">
                         {areaLabel(l.area)} <span className="mx-1 text-line">|</span> <b>{inr(l.price)}</b>
@@ -190,7 +190,7 @@ export async function InvestorDashboard({ user }: { user: PublicUser }) {
                     <p className="truncate text-[15px] font-semibold text-ink">{f.name}</p>
                     <p className="truncate text-[13px] text-body">{land?.title ?? "Farmer"}</p>
                     <p className="flex items-center gap-1 truncate text-[11.5px] text-muted">
-                      <MapPin className="h-3 w-3 fill-[#9ca3af] text-white" /> {f.village ?? land?.village}, {f.district}, {f.state}
+                      <MapPin className="h-3 w-3 fill-[#94a3b8] text-white" /> {f.village ?? land?.village}, {f.district}, {f.state}
                     </p>
                   </div>
                   {land && (

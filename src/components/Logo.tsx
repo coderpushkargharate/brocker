@@ -15,7 +15,7 @@ export function Logo({ href = "/", dark = false }: { href?: string; dark?: boole
       <LogoMark />
       <span className="leading-tight">
         <span className={`block text-[22px] font-bold tracking-tight ${dark ? "text-white" : "text-ink"}`}>
-          Agri<span className={dark ? "text-[#7ed957]" : "text-ink"}>Land</span>
+          Agri<span className={dark ? "text-[#fbbf24]" : "text-ink"}>Land</span>
         </span>
       </span>
     </Link>

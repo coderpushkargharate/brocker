@@ -69,7 +69,7 @@ export async function LandsBrowser({ q, basePath, title, subtitle }: { q: LandQu
               return <ListLandCard key={l.id} land={l} owner={o ? toPublic(o) : undefined} saved={saved.has(l.id)} interested={interested.has(l.id)} />;
             })}
             {items.length === 0 && (
-              <div className="rounded-2xl border border-dashed border-[#d1d5db] bg-white p-12 text-center">
+              <div className="rounded-2xl border border-dashed border-[#cbd5e1] bg-white p-12 text-center">
                 <SearchX className="mx-auto h-10 w-10 text-muted" />
                 <p className="mt-3 text-[17px] font-semibold text-ink">No lands match your filters</p>
                 <p className="mt-1 text-[14px] text-body">Try widening your budget or area range, or choose another district.</p>

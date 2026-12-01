@@ -67,10 +67,10 @@ export default async function BusinessServicesPage({ searchParams }: Props) {
         }}
       />
       {/* hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#eef6f0] to-white">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#eef8f5] to-white">
         <div className="absolute inset-y-0 right-0 hidden w-[62%] md:block">
           <Image src="/images/svc/hero-business.jpg" alt="" fill priority sizes="62vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f1f8f3] via-[#f1f8f3]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f2f9f7] via-[#f2f9f7]/40 to-transparent" />
         </div>
         <div className="container-dash relative grid gap-6 py-8 lg:py-10 xl:grid-cols-[1fr_250px]">
           <div className="max-w-[1000px]">
@@ -173,7 +173,7 @@ export default async function BusinessServicesPage({ searchParams }: Props) {
               <BusinessCard key={b.id} b={b} saved={saved.has(b.id)} />
             ))}
             {items.length === 0 && (
-              <div className="rounded-2xl border border-dashed border-[#d1d5db] bg-white p-12 text-center">
+              <div className="rounded-2xl border border-dashed border-[#cbd5e1] bg-white p-12 text-center">
                 <SearchX className="mx-auto h-10 w-10 text-muted" />
                 <p className="mt-3 text-[17px] font-semibold text-ink">No businesses match your search</p>
                 <p className="mt-1 text-[14px] text-body">Try another category or district, or post your requirement and providers will contact you.</p>
@@ -198,7 +198,7 @@ export default async function BusinessServicesPage({ searchParams }: Props) {
             </div>
             <MapEmbed query={`${q.taluka ? q.taluka + ", " : ""}${q.district || "Pune"}, Maharashtra`} className="h-[230px]" zoom={q.taluka ? 12 : 10} />
           </section>
-          <section className="rounded-2xl border border-[#cfe8d6] bg-gradient-to-b from-[#f2faf4] to-[#e3f3e8] p-5">
+          <section className="rounded-2xl border border-[#c8e6de] bg-gradient-to-b from-[#f4faf8] to-[#e3f3e8] p-5">
             <h2 className="flex items-center gap-2 text-[20px] font-bold leading-tight text-brand">
               <Crown className="h-7 w-7 shrink-0 fill-[#f5a623] text-[#f5a623]" /> List Your Business on {site.name}
             </h2>

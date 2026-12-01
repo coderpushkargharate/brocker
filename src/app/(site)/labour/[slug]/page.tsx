@@ -98,7 +98,7 @@ export default async function WorkerPage({ params }: Props) {
                     ))}
                   </div>
                   {w.availableToday && (
-                    <span className="mt-2 inline-flex items-center gap-1 rounded-md bg-[#dcf3e8] px-2 py-1 text-[12.5px] font-semibold text-brand">
+                    <span className="mt-2 inline-flex items-center gap-1 rounded-md bg-[#dff3ee] px-2 py-1 text-[12.5px] font-semibold text-brand">
                       <CircleCheck className="h-4 w-4" /> Available Today
                     </span>
                   )}
@@ -122,7 +122,7 @@ export default async function WorkerPage({ params }: Props) {
               <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-body">{w.description || "No description added yet."}</p>
               <dl className="mt-4 grid gap-3 sm:grid-cols-2">
                 {facts.map(([I, k, v]) => (
-                  <div key={k} className="flex items-center gap-3 rounded-xl bg-[#f9fafb] p-3">
+                  <div key={k} className="flex items-center gap-3 rounded-xl bg-[#f8fafc] p-3">
                     <I className="h-6 w-6 text-brand" />
                     <span>
                       <dt className="text-[12.5px] text-muted">{k}</dt>
@@ -158,7 +158,7 @@ export default async function WorkerPage({ params }: Props) {
           </div>
 
           <aside className="space-y-5">
-            <section className="rounded-2xl border border-[#d6ecdc] bg-gradient-to-b from-[#f2faf4] to-white p-5 shadow-card">
+            <section className="rounded-2xl border border-[#cfe9e2] bg-gradient-to-b from-[#f4faf8] to-white p-5 shadow-card">
               <h2 className="text-[20px] font-bold text-ink">Hire {w.name.split(" ")[0]}</h2>
               <p className="mb-4 text-[13.5px] text-body">Send your work details. {group ? "The mukadam" : "The worker"} will call you back.</p>
               <EnquiryForm target={t} items={w.skills} itemLabel="Select Work" defaultDistrict={w.district} />

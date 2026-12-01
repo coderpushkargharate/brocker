@@ -104,11 +104,11 @@ export default async function LandPage({ params }: Props) {
   ].filter((w, i, a): w is string => Boolean(w) && a.indexOf(w) === i);
 
   const highlights = [
-    { icon: Sprout, c: "text-[#16803c] bg-[#ecfdf3]", t: `Current crop: ${crop === "Multiple Crops" ? "None / not specified" : crop}`, d: land.category ? `Listed as ${land.landType.toLowerCase()}` : land.landType },
-    { icon: Droplet, c: "text-[#2563eb] bg-[#eff6ff]", t: `Water: ${land.waterSource || "not specified"}`, d: land.waterAvailability ? `${land.waterAvailability} availability, as stated by the owner.` : "Availability not stated – ask the owner." },
+    { icon: Sprout, c: "text-[#16803c] bg-[#ecf8f5]", t: `Current crop: ${crop === "Multiple Crops" ? "None / not specified" : crop}`, d: land.category ? `Listed as ${land.landType.toLowerCase()}` : land.landType },
+    { icon: Droplet, c: "text-[#2f6f8f] bg-[#eaf3f6]", t: `Water: ${land.waterSource || "not specified"}`, d: land.waterAvailability ? `${land.waterAvailability} availability, as stated by the owner.` : "Availability not stated – ask the owner." },
     { icon: Truck, c: "text-[#ea580c] bg-[#fff7ed]", t: `Road: ${land.roadAccess || "not specified"}`, d: roadKm ? `About ${roadKm} km to the main road.` : "Check access during your site visit." },
     { icon: Mountain, c: "text-[#b45309] bg-[#fffbeb]", t: `Soil: ${land.soilType || "not specified"}`, d: soilDoc?.status === "verified" ? "Soil report provided and checked." : soilDoc?.file ? "Soil report provided, under review." : "No soil report uploaded yet." },
-    { icon: Leaf, c: "text-[#16803c] bg-[#ecfdf3]", t: `Electricity: ${land.electricity || "not specified"}`, d: `Fencing: ${land.fencing || "not specified"}` },
+    { icon: Leaf, c: "text-[#16803c] bg-[#ecf8f5]", t: `Electricity: ${land.electricity || "not specified"}`, d: `Fencing: ${land.fencing || "not specified"}` },
   ];
 
   const ld = {

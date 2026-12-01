@@ -20,8 +20,8 @@ function Title({ center, size = "md" }: { center?: boolean; size?: "md" | "lg" }
       <h2 className={`font-bold tracking-[-0.03em] text-brand ${big ? "text-[34px] sm:text-[44px]" : "text-[26px] sm:text-[30px]"} leading-[1.05]`}>Complete Land Solutions</h2>
       <div className="relative mt-1 inline-block">
         <svg className="pointer-events-none absolute -inset-x-[14%] -inset-y-[30%] h-[160%] w-[128%]" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden>
-          <ellipse cx="150" cy="33" rx="146" ry="26" fill="none" stroke="#e7b62f" strokeWidth="2" />
-          <path d="M80 64 Q150 70 210 63" fill="none" stroke="#e7b62f" strokeWidth="2" />
+          <ellipse cx="150" cy="33" rx="146" ry="26" fill="none" stroke="#fbbf24" strokeWidth="2" />
+          <path d="M80 64 Q150 70 210 63" fill="none" stroke="#fbbf24" strokeWidth="2" />
         </svg>
         <span className={`relative block px-2 font-bold tracking-[-0.03em] text-gold ${big ? "text-[34px] sm:text-[44px]" : "text-[26px] sm:text-[30px]"} leading-[1.1]`}>All in One Place</span>
       </div>

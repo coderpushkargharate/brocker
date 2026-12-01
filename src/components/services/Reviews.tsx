@@ -43,7 +43,7 @@ export function ReviewsBlock({ info, reviews, targetType, targetId }: { info: Ra
           {reviews.map((r) => (
             <li key={r.id} className="rounded-xl border border-line bg-white p-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#4b5563] text-[16px] font-semibold text-white">{r.name[0]?.toUpperCase()}</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#475569] text-[16px] font-semibold text-white">{r.name[0]?.toUpperCase()}</span>
                 <span>
                   <b className="block text-[14px] text-ink">{r.name}</b>
                   <span className="flex items-center gap-2 text-[12px] text-muted">

@@ -60,7 +60,7 @@ export function EnquiryForm({ target, items, itemLabel = "Select Material", defa
           Mobile Number <span className="text-[#dc2626]">*</span>
         </label>
         <div className="flex">
-          <span className="flex items-center rounded-l-lg border border-r-0 border-line bg-[#f9fafb] px-3 text-[14px] font-medium text-ink">+91</span>
+          <span className="flex items-center rounded-l-lg border border-r-0 border-line bg-[#f8fafc] px-3 text-[14px] font-medium text-ink">+91</span>
           <input id="eq-phone" name="phone" required type="tel" inputMode="numeric" pattern="[0-9 +\-]{10,15}" className="input rounded-l-none bg-white" placeholder="Enter mobile number" autoComplete="tel" />
         </div>
       </div>
@@ -130,7 +130,7 @@ export function ReviewForm({ targetType, targetId }: { targetType: "business" | 
   const [hover, setHover] = useState(0);
   if (state?.ok) return <Alert ok={state.ok} />;
   return (
-    <form onSubmit={keepValues(action)} className="space-y-3 rounded-xl border border-line bg-[#f9fafb] p-4">
+    <form onSubmit={keepValues(action)} className="space-y-3 rounded-xl border border-line bg-[#f8fafc] p-4">
       <input type="hidden" name="targetType" value={targetType} />
       <input type="hidden" name="targetId" value={targetId} />
       <input type="hidden" name="rating" value={rating} />
@@ -140,7 +140,7 @@ export function ReviewForm({ targetType, targetId }: { targetType: "business" | 
         <div className="flex gap-1" onMouseLeave={() => setHover(0)}>
           {[1, 2, 3, 4, 5].map((n) => (
             <button key={n} type="button" aria-label={`${n} star${n > 1 ? "s" : ""}`} aria-pressed={rating >= n} onMouseEnter={() => setHover(n)} onClick={() => setRating(n)} className="flex h-11 w-11 items-center justify-center">
-              <Star className={`h-7 w-7 ${(hover || rating) >= n ? "fill-[#f5a623] text-[#f5a623]" : "text-[#d1d5db]"}`} />
+              <Star className={`h-7 w-7 ${(hover || rating) >= n ? "fill-[#f5a623] text-[#f5a623]" : "text-[#cbd5e1]"}`} />
             </button>
           ))}
         </div>

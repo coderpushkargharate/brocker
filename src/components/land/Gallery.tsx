@@ -37,8 +37,8 @@ export function Gallery({ images, title, video, landId, saved, verified }: { ima
           <Img src={list[i]} alt={`${title} – photo ${i + 1}`} fill priority sizes="(max-width:1024px) 100vw, 680px" className="object-cover" />
         </button>
         {verified && (
-          <span className="chip absolute left-4 top-4 rounded-full bg-[#1f2937]/85 px-3 py-1.5 text-[13px] font-medium text-white">
-            <CheckCircle2 className="h-4 w-4 fill-[#22c55e] text-[#1f2937]" /> Verified Land
+          <span className="chip absolute left-4 top-4 rounded-full bg-[#1e293b]/85 px-3 py-1.5 text-[13px] font-medium text-white">
+            <CheckCircle2 className="h-4 w-4 fill-[#22c55e] text-[#1e293b]" /> Verified Land
           </span>
         )}
         <SaveButton landId={landId} saved={saved} variant="plain" className="absolute right-4 top-4 drop-shadow" />

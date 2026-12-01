@@ -20,8 +20,8 @@ export function ListLandCard({ land, owner, saved, interested }: { land: Land; o
       <Link href={`/lands/${land.slug}`} className="relative block aspect-[320/220] overflow-hidden rounded-md" tabIndex={-1} aria-hidden>
         <Img src={land.images[0] || FALLBACK_LAND_IMAGE} alt="" fill sizes="(max-width:768px) 100vw, 320px" className="object-cover" />
         {land.verified && (
-          <span className="chip absolute left-3 top-3 bg-[#2e7d32] font-medium text-white">
-            <CheckCircle2 className="h-3.5 w-3.5 fill-white text-[#2e7d32]" /> Verified Land
+          <span className="chip absolute left-3 top-3 bg-[#0f6e5c] font-medium text-white">
+            <CheckCircle2 className="h-3.5 w-3.5 fill-white text-[#0f6e5c]" /> Verified Land
           </span>
         )}
       </Link>
@@ -56,7 +56,7 @@ export function ListLandCard({ land, owner, saved, interested }: { land: Land; o
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {features.map((f) => (
             <li key={f.l} className="flex items-start gap-2">
-              <f.icon className="mt-1 h-4 w-4 shrink-0 text-[#9ca3af]" />
+              <f.icon className="mt-1 h-4 w-4 shrink-0 text-[#94a3b8]" />
               <span>
                 <span className="block text-[14.5px] text-ink">{f.v}</span>
                 <span className="block text-[12px] text-muted">{f.l}</span>

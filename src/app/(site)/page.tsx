@@ -39,11 +39,11 @@ export default async function HomePage() {
               <Link href="/post-property" className="btn btn-primary h-[46px] w-full rounded-lg text-[16px] shadow-[0_6px_14px_rgba(22,114,8,0.25)] sm:w-[238px]">
                 Sell Your Land
               </Link>
-              <Link href="/buy-land" className="btn h-[46px] w-full rounded-lg border border-[#d1d5db] bg-white text-[16px] text-ink shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:bg-[#fafafa] sm:w-[238px]">
+              <Link href="/buy-land" className="btn h-[46px] w-full rounded-lg border border-[#cbd5e1] bg-white text-[16px] text-ink shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:bg-[#fafafa] sm:w-[238px]">
                 Buy Agricultural Land
               </Link>
             </div>
-            <form action="/buy-land" method="get" role="search" className="mt-5 flex h-[50px] w-full max-w-[492px] items-center gap-2 rounded-lg border border-[#d1d5db] bg-white pl-4 pr-1.5 shadow-[0_4px_10px_rgba(0,0,0,0.08)] focus-within:border-leaf">
+            <form action="/buy-land" method="get" role="search" className="mt-5 flex h-[50px] w-full max-w-[492px] items-center gap-2 rounded-lg border border-[#cbd5e1] bg-white pl-4 pr-1.5 shadow-[0_4px_10px_rgba(0,0,0,0.08)] focus-within:border-leaf">
               <Search className="h-5 w-5 shrink-0 text-muted" aria-hidden />
               <input
                 type="search"

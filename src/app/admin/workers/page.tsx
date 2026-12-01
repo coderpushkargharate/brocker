@@ -86,7 +86,7 @@ export default async function AdminWorkers({ searchParams }: Props) {
                     </span>
                   )}
                   {w.profileType === "group" && <span className="chip bg-[#fff7ed] text-[#c2410c]">Labour Group</span>}
-                  {w.availableToday && <span className="chip bg-[#dcf3e8] text-brand">Available Today</span>}
+                  {w.availableToday && <span className="chip bg-[#dff3ee] text-brand">Available Today</span>}
                 </p>
                 <p className="text-[12.5px] text-muted">
                   {categoryById(db, w.categoryId)?.short ?? w.categoryId} • {w.skills.slice(0, 3).join(", ")} • {w.village}, {w.taluka}, {w.district} • {wageLabel(w)} • updated {timeAgo(w.updatedAt)}

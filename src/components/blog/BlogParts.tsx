@@ -12,7 +12,7 @@ export function PostCard({ post, category, priority = false }: { post: BlogPost;
         {post.coverImage ? (
           <Img src={post.coverImage} alt="" fill priority={priority} sizes="(max-width:768px) 100vw, (max-width:1280px) 50vw, 400px" className="object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transform-none" />
         ) : (
-          <span className="absolute inset-0 bg-gradient-to-br from-mint to-[#cfe8d6]" />
+          <span className="absolute inset-0 bg-gradient-to-br from-mint to-[#c8e6de]" />
         )}
       </Link>
       <div className="flex flex-1 flex-col p-5">

@@ -24,7 +24,7 @@ export function ListingMenu({ id, slug, live, afterDelete }: { id: string; slug:
   const item = "flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-[13.5px] hover:bg-mint-50";
   return (
     <div className="relative" ref={ref}>
-      <button onClick={() => setOpen((o) => !o)} aria-label="More actions" className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white hover:bg-[#f9fafb]">
+      <button onClick={() => setOpen((o) => !o)} aria-label="More actions" className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white hover:bg-[#f8fafc]">
         <MoreVertical className="h-4 w-4" />
       </button>
       {open && (
@@ -60,11 +60,11 @@ export function ListingMenu({ id, slug, live, afterDelete }: { id: string; slug:
 }
 
 const STATUS_STYLE: Record<InterestStatus, string> = {
-  new: "bg-[#ecfdf3] text-[#16803c] border-[#bbf7d0]",
+  new: "bg-[#ecf8f5] text-[#16803c] border-[#bbf7d0]",
   contacted: "bg-[#fffbeb] text-[#b45309] border-[#fde68a]",
   "follow-up": "bg-[#eff6ff] text-[#2563eb] border-[#bfdbfe]",
-  responded: "bg-[#ecfdf3] text-[#16803c] border-[#bbf7d0]",
-  closed: "bg-[#f3f4f6] text-[#4b5563] border-[#e5e7eb]",
+  responded: "bg-[#ecf8f5] text-[#16803c] border-[#bbf7d0]",
+  closed: "bg-[#f1f5f9] text-[#475569] border-[#e2e8f0]",
 };
 const STATUS_LABEL: Record<InterestStatus, string> = { new: "New", contacted: "Contacted", "follow-up": "Follow-up", responded: "Responded", closed: "Closed" };
 
@@ -126,7 +126,7 @@ export function AlertsToggle({ on }: { on: boolean }) {
       className="flex items-center gap-2 text-[13.5px] text-ink"
     >
       New land alerts: <b className={v ? "text-brand" : "text-muted"}>{v ? "ON" : "OFF"}</b>
-      <span className={`relative h-6 w-11 rounded-full transition ${v ? "bg-brand" : "bg-[#d1d5db]"}`}>
+      <span className={`relative h-6 w-11 rounded-full transition ${v ? "bg-brand" : "bg-[#cbd5e1]"}`}>
         <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${v ? "left-[22px]" : "left-0.5"}`} />
       </span>
     </button>

@@ -171,7 +171,7 @@ export function WorkerForm({ categories, mode = "public", initial, helpPhone, he
               const active = i === (firstMissing ?? 4);
               return (
                 <li key={st.t}>
-                  <a href={`#wstep-${i + 1}`} className={`flex items-start gap-3 rounded-xl p-3 ${active ? "bg-mint-50" : "hover:bg-[#f9fafb]"}`}>
+                  <a href={`#wstep-${i + 1}`} className={`flex items-start gap-3 rounded-xl p-3 ${active ? "bg-mint-50" : "hover:bg-[#f8fafc]"}`}>
                     <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[14px] font-bold ${done[i] || active ? "bg-brand text-white" : "border border-line bg-white text-ink"}`}>{done[i] ? <Check className="h-4 w-4" /> : i + 1}</span>
                     <span>
                       <b className={`block text-[14px] ${active ? "text-brand" : "text-ink"}`}>{st.t}</b>
@@ -237,7 +237,7 @@ export function WorkerForm({ categories, mode = "public", initial, helpPhone, he
             </label>
             <div className="flex gap-2">
               <div className="flex flex-1">
-                <span className="flex items-center rounded-l-lg border border-r-0 border-line bg-[#f9fafb] px-3 text-[14px]">+91</span>
+                <span className="flex items-center rounded-l-lg border border-r-0 border-line bg-[#f8fafc] px-3 text-[14px]">+91</span>
                 <input id="wf-phone" name="phone" type="tel" required defaultValue={s(init.phone)} className="input rounded-l-none" placeholder="9876543210" autoComplete="tel" />
               </div>
               <label className="flex h-[42px] w-[42px] cursor-pointer items-center justify-center rounded-lg border border-line text-muted has-[:checked]:border-[#15803d] has-[:checked]:bg-[#15803d] has-[:checked]:text-white" title="Same number on WhatsApp">
@@ -276,7 +276,7 @@ export function WorkerForm({ categories, mode = "public", initial, helpPhone, he
                 {!admin && <Req />}
               </span>
               <label className="flex cursor-pointer items-center gap-3">
-                <span className="relative flex h-[110px] w-[110px] shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-line bg-[#f9fafb]">
+                <span className="relative flex h-[110px] w-[110px] shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-line bg-[#f8fafc]">
                   {photoUrl ? <Img src={photoUrl} alt="Profile preview" fill sizes="110px" className="object-cover" unoptimized={photoUrl.startsWith("blob:") || undefined} /> : <Camera className="h-7 w-7 text-muted" />}
                 </span>
                 <span className="text-[13px] text-body">
@@ -291,7 +291,7 @@ export function WorkerForm({ categories, mode = "public", initial, helpPhone, he
                 Choose a Cover Photo <span className="font-normal text-muted">(Optional)</span>
               </span>
               <label className="flex cursor-pointer items-center gap-3">
-                <span className="relative flex h-[110px] w-[150px] shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-line bg-[#f9fafb]">
+                <span className="relative flex h-[110px] w-[150px] shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-line bg-[#f8fafc]">
                   {coverUrl ? <Img src={coverUrl} alt="Cover preview" fill sizes="150px" className="object-cover" unoptimized={coverUrl.startsWith("blob:") || undefined} /> : <ImagePlus className="h-7 w-7 text-muted" />}
                 </span>
                 <span className="text-[13px] text-body">
@@ -338,7 +338,7 @@ export function WorkerForm({ categories, mode = "public", initial, helpPhone, he
               ))}
             </div>
           ) : (
-            <p className="rounded-lg bg-[#f9fafb] p-3 text-[13.5px] text-muted">Choose a work category first.</p>
+            <p className="rounded-lg bg-[#f8fafc] p-3 text-[13.5px] text-muted">Choose a work category first.</p>
           )}
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
@@ -475,7 +475,7 @@ export function WorkerForm({ categories, mode = "public", initial, helpPhone, he
         </Card>
 
         <Card step={5} id="wstep-5" title="Review & Submit" sub="Check your details before publishing your profile.">
-          <dl className="grid gap-x-6 gap-y-2 rounded-xl bg-[#f9fafb] p-4 text-[14px] sm:grid-cols-2">
+          <dl className="grid gap-x-6 gap-y-2 rounded-xl bg-[#f8fafc] p-4 text-[14px] sm:grid-cols-2">
             {[
               ["Name", s(live.name)],
               ["Mobile", s(live.phone)],
@@ -529,15 +529,15 @@ export function WorkerForm({ categories, mode = "public", initial, helpPhone, he
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {skills.slice(0, 3).map((x) => (
-                <span key={x} className="rounded-md bg-[#f3f4f6] px-2 py-1 text-[12px] text-ink">
+                <span key={x} className="rounded-md bg-[#f1f5f9] px-2 py-1 text-[12px] text-ink">
                   {x}
                 </span>
               ))}
-              {s(live.experience) && <span className="rounded-md bg-[#f3f4f6] px-2 py-1 text-[12px] text-ink">{s(live.experience)} Experience</span>}
-              <span className="rounded-md bg-[#f3f4f6] px-2 py-1 text-[12px] text-ink">{group ? "Labour Group" : "Individual Worker"}</span>
+              {s(live.experience) && <span className="rounded-md bg-[#f1f5f9] px-2 py-1 text-[12px] text-ink">{s(live.experience)} Experience</span>}
+              <span className="rounded-md bg-[#f1f5f9] px-2 py-1 text-[12px] text-ink">{group ? "Labour Group" : "Individual Worker"}</span>
             </div>
             {s(live.availableToday) === "on" && (
-              <span className="mt-2 inline-flex items-center gap-1 rounded-md bg-[#dcf3e8] px-2 py-1 text-[12px] font-semibold text-brand">
+              <span className="mt-2 inline-flex items-center gap-1 rounded-md bg-[#dff3ee] px-2 py-1 text-[12px] font-semibold text-brand">
                 <CircleCheck className="h-3.5 w-3.5" /> Available Today
               </span>
             )}
@@ -572,7 +572,7 @@ export function WorkerForm({ categories, mode = "public", initial, helpPhone, he
                   ))}
                 </ol>
               </section>
-              <section className="rounded-2xl border border-[#d6ecdc] bg-mint-50 p-4">
+              <section className="rounded-2xl border border-[#cfe9e2] bg-mint-50 p-4">
                 <h2 className="text-[15px] font-bold text-ink">Tips for a better profile</h2>
                 <ul className="mt-2 space-y-1.5">
                   {["Use a clear and real photo", "Add your correct skills and experience", "Set your daily wage or price", "Keep your contact number active", "Add work photos to build trust"].map((x) => (

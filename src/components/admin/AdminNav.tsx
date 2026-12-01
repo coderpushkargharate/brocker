@@ -110,7 +110,7 @@ export function AdminNav({ name, counts }: { name: string; counts: Counts }) {
           <LogoMark size={36} />
           <div>
             <p className="text-[17px] font-bold">
-              Agri<span className="text-[#7ed957]">Land</span>
+              Agri<span className="text-[#fbbf24]">Land</span>
             </p>
             <p className="text-[11.5px] text-white/60">Admin • {name}</p>
           </div>

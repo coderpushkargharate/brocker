@@ -32,7 +32,7 @@ export default async function AuditLog() {
                     </td>
                     <td className="py-2.5 text-ink">{r.userName}</td>
                     <td className="py-2.5">
-                      <code className="rounded bg-[#f3f4f6] px-1.5 py-0.5 text-[12px]">{r.action}</code>
+                      <code className="rounded bg-[#f1f5f9] px-1.5 py-0.5 text-[12px]">{r.action}</code>
                     </td>
                     <td className="py-2.5 text-body">{r.target}</td>
                   </tr>

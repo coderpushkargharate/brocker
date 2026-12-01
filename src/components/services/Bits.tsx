@@ -40,7 +40,7 @@ export function Crumbs({ items }: { items: { name: string; href?: string }[] }) 
 }
 
 export function Tag({ children, tone = "gray" }: { children: React.ReactNode; tone?: "gray" | "green" }) {
-  return <span className={`inline-flex items-center rounded-md px-2.5 py-1 text-[12px] font-medium ${tone === "green" ? "bg-[#dcf3e8] text-brand" : "bg-[#f3f4f6] text-[#374151]"}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded-md px-2.5 py-1 text-[12px] font-medium ${tone === "green" ? "bg-[#dff3ee] text-brand" : "bg-[#f1f5f9] text-[#334155]"}`}>{children}</span>;
 }
 
 /** Google Maps embed (no API key needed). */

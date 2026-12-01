@@ -23,10 +23,10 @@ export default async function RegisterWorkerPage() {
   ] as const;
   return (
     <div className="bg-page pb-16">
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#eef6f0] to-[#f7faf8]">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#eef8f5] to-[#f7faf8]">
         <div className="absolute inset-y-0 right-0 hidden w-[45%] md:block">
           <Image src="/images/svc/hero-worker.jpg" alt="" fill priority sizes="45vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f0f7f2] via-[#f0f7f2]/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f1f9f7] via-[#f1f9f7]/20 to-transparent" />
         </div>
         <div className="container-dash relative py-6 lg:py-8">
           <Crumbs items={[{ name: "Labour & Workforce", href: "/labour" }, { name: "Register as a Worker" }]} />

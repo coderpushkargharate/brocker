@@ -45,7 +45,7 @@ export default async function AboutPage() {
           <Image src="/images/hero.png" alt="Farmer and investor shaking hands" width={1600} height={913} className="h-auto w-full" />
         </section>
 
-        <section id="verification" className="scroll-mt-28 rounded-3xl border border-[#cfe9d7] bg-mint-50 p-8 sm:p-10">
+        <section id="verification" className="scroll-mt-28 rounded-3xl border border-[#c8e6de] bg-mint-50 p-8 sm:p-10">
           <p className="eyebrow mb-1.5">Verification process</p>
           <h2 className="h2">Verified Land Means Trust</h2>
           <p className="mt-2 max-w-[640px] text-[15px] text-body">Before a listing gets the Verified badge, our team checks:</p>

@@ -47,7 +47,7 @@ export default function CookiePolicy() {
                   {rows.map((r) => (
                     <tr key={r[0]}>
                       {r.map((c, i) => (
-                        <td key={i} className="py-2.5 pr-3 align-top text-[#374151]">
+                        <td key={i} className="py-2.5 pr-3 align-top text-[#334155]">
                           {c}
                         </td>
                       ))}

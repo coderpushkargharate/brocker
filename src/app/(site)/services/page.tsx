@@ -36,7 +36,7 @@ export default function ServicesPage() {
       <div className="container-x space-y-16 py-16">
         <div className="grid gap-6 md:grid-cols-2">
           {SERVICES.map((s, i) => (
-            <section key={s.slug} id={s.slug} className="scroll-mt-28 rounded-2xl border border-[#dcefe3] bg-gradient-to-b from-white to-[#f1f9f4] p-7">
+            <section key={s.slug} id={s.slug} className="scroll-mt-28 rounded-2xl border border-[#d5ede6] bg-gradient-to-b from-white to-[#f3faf8] p-7">
               <div className="flex items-center gap-4">
                 <Image src={s.icon} alt="" width={72} height={72} className="rounded-full" />
                 <h2 className="text-[21px] font-semibold text-ink">

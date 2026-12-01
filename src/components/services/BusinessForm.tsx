@@ -222,7 +222,7 @@ export function BusinessForm({
               const active = i === (firstMissing ?? 5);
               return (
                 <li key={st.t}>
-                  <a href={`#step-${i + 1}`} className={`flex items-start gap-3 rounded-xl p-3 ${active ? "bg-mint-50" : "hover:bg-[#f9fafb]"}`}>
+                  <a href={`#step-${i + 1}`} className={`flex items-start gap-3 rounded-xl p-3 ${active ? "bg-mint-50" : "hover:bg-[#f8fafc]"}`}>
                     <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[14px] font-bold ${done[i] ? "bg-brand text-white" : active ? "bg-brand text-white" : "border border-line bg-white text-ink"}`}>{done[i] ? <Check className="h-4 w-4" /> : i + 1}</span>
                     <span>
                       <b className={`block text-[14px] ${active ? "text-brand" : "text-ink"}`}>{st.t}</b>
@@ -377,7 +377,7 @@ export function BusinessForm({
                 <Req />
               </label>
               <div className="flex">
-                <span className="flex items-center rounded-l-lg border border-r-0 border-line bg-[#f9fafb] px-3 text-[14px]">+91</span>
+                <span className="flex items-center rounded-l-lg border border-r-0 border-line bg-[#f8fafc] px-3 text-[14px]">+91</span>
                 <input id="bf-phone" name="phone" type="tel" required defaultValue={s(init.phone)} className="input rounded-l-none" placeholder="9876543210" autoComplete="tel" />
               </div>
               <label className="mt-1.5 flex items-center gap-2 text-[12.5px] text-body">
@@ -439,7 +439,7 @@ export function BusinessForm({
               ))}
             </div>
           ) : (
-            <p className="rounded-lg bg-[#f9fafb] p-3 text-[13.5px] text-muted">Choose a category in Step 1 to see services.</p>
+            <p className="rounded-lg bg-[#f8fafc] p-3 text-[13.5px] text-muted">Choose a category in Step 1 to see services.</p>
           )}
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {field("customServices", <>Other services <span className="font-normal text-muted">(comma separated)</span></>, { placeholder: "e.g. Hardware, Waterproofing" })}
@@ -616,7 +616,7 @@ export function BusinessForm({
               </div>
               <div className="mt-2 flex flex-wrap gap-1">
                 {previewTags.map((t) => (
-                  <span key={t} className="rounded bg-[#f3f4f6] px-2 py-0.5 text-[11px] text-ink">
+                  <span key={t} className="rounded bg-[#f1f5f9] px-2 py-0.5 text-[11px] text-ink">
                     {t}
                   </span>
                 ))}
@@ -631,7 +631,7 @@ export function BusinessForm({
               </div>
             </div>
           </section>
-          <section className="rounded-2xl border border-[#d6ecdc] bg-mint-50 p-4">
+          <section className="rounded-2xl border border-[#cfe9e2] bg-mint-50 p-4">
             <h2 className="text-[16px] font-bold text-ink">{admin ? "Profile Completeness" : "Business Registration Progress"}</h2>
             <div className="mt-2 flex items-center gap-3">
               <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-white">
@@ -712,7 +712,7 @@ export function WhyList({ helpPhone, helpHours }: { helpPhone: string; helpHours
   ] as const;
   return (
     <>
-      <section className="rounded-2xl border border-[#d6ecdc] bg-mint-50 p-5">
+      <section className="rounded-2xl border border-[#cfe9e2] bg-mint-50 p-5">
         <h2 className="text-[18px] font-bold text-ink">Why List on AgriLand?</h2>
         <ul className="mt-3 space-y-3">
           {why.map(([I, t]) => (

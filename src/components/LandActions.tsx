@@ -44,14 +44,14 @@ export function SaveButton({
 
   if (variant === "bookmark")
     return (
-      <button onClick={click} disabled={pending} aria-label={label} aria-pressed={on} className={`text-[#9ca3af] hover:text-brand ${className}`}>
+      <button onClick={click} disabled={pending} aria-label={label} aria-pressed={on} className={`text-[#94a3b8] hover:text-brand ${className}`}>
         <Bookmark className={`h-5 w-5 ${on ? "fill-brand text-brand" : ""}`} />
       </button>
     );
   if (variant === "plain")
     return (
       <button onClick={click} disabled={pending} aria-label={label} aria-pressed={on} className={className}>
-        <Heart className={`h-6 w-6 ${on ? "fill-[#ef4444] text-[#ef4444]" : "text-[#9ca3af]"}`} />
+        <Heart className={`h-6 w-6 ${on ? "fill-[#ef4444] text-[#ef4444]" : "text-[#94a3b8]"}`} />
       </button>
     );
   if (variant === "button")

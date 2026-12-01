@@ -43,7 +43,7 @@ export function StatCard({ label, value, icon, tone, foot, children, href }: { l
     <>
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-[14.5px] text-[#374151]">{label}</p>
+          <p className="text-[14.5px] text-[#334155]">{label}</p>
           <p className="mt-1 text-[30px] font-semibold leading-tight text-ink">{value}</p>
         </div>
         <span className={`flex h-10 w-10 items-center justify-center rounded-full ${tone}`}>{icon}</span>
@@ -67,9 +67,9 @@ export function QualityRing({ value, size = 56 }: { value: number; size?: number
   const c = 2 * Math.PI * r;
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${value}% complete`}>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#e5e7eb" strokeWidth="5" />
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#167208" strokeWidth="5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value / 100)} transform={`rotate(-90 ${size / 2} ${size / 2})`} />
-      <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" fontSize={size * 0.24} fontWeight="600" fill="#0b1229">
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#e2e8f0" strokeWidth="5" />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#0f6e5c" strokeWidth="5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value / 100)} transform={`rotate(-90 ${size / 2} ${size / 2})`} />
+      <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" fontSize={size * 0.24} fontWeight="600" fill="#0f172a">
         {value}%
       </text>
     </svg>
@@ -78,19 +78,19 @@ export function QualityRing({ value, size = 56 }: { value: number; size?: number
 
 export function ProgressBar({ value }: { value: number }) {
   return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#e5e7eb]">
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#e2e8f0]">
       <div className="h-full rounded-full bg-brand" style={{ width: `${value}%` }} />
     </div>
   );
 }
 
 const N_ICON: Record<Notification["kind"], { icon: typeof Bell; c: string }> = {
-  interest: { icon: Users, c: "bg-[#ecfdf3] text-[#16803c]" },
+  interest: { icon: Users, c: "bg-[#ecf8f5] text-[#16803c]" },
   call: { icon: Phone, c: "bg-[#eff6ff] text-[#2563eb]" },
   view: { icon: Eye, c: "bg-[#fff7ed] text-[#ea580c]" },
-  document: { icon: FileCheck2, c: "bg-[#ecfdf3] text-[#16803c]" },
+  document: { icon: FileCheck2, c: "bg-[#ecf8f5] text-[#16803c]" },
   investor: { icon: Megaphone, c: "bg-[#f5f3ff] text-[#7c3aed]" },
-  land: { icon: Sprout, c: "bg-[#ecfdf3] text-[#16803c]" },
+  land: { icon: Sprout, c: "bg-[#ecf8f5] text-[#16803c]" },
   message: { icon: MessageSquareText, c: "bg-[#eff6ff] text-[#2563eb]" },
   system: { icon: Bell, c: "bg-[#f5f3ff] text-[#7c3aed]" },
 };
@@ -107,7 +107,7 @@ export function NotificationList({ items, compact }: { items: Notification[]; co
               <I.icon className="h-[18px] w-[18px]" fill={n.kind === "call" || n.kind === "document" ? "currentColor" : "none"} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className={`block text-[14.5px] leading-snug ${n.read ? "text-[#374151]" : "font-semibold text-ink"}`}>{n.text}</span>
+              <span className={`block text-[14.5px] leading-snug ${n.read ? "text-[#334155]" : "font-semibold text-ink"}`}>{n.text}</span>
               <span className="mt-1 block text-[12.5px] text-muted">{timeAgo(n.createdAt)}</span>
             </span>
             {!n.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#ef4444]" aria-label="unread" />}
@@ -157,7 +157,7 @@ export function NeedHelp() {
 
 export function Trend({ v }: { v: number }) {
   return (
-    <span className={`inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[11.5px] font-semibold ${v >= 0 ? "bg-[#ecfdf3] text-[#16803c]" : "bg-[#fef2f2] text-[#dc2626]"}`}>
+    <span className={`inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[11.5px] font-semibold ${v >= 0 ? "bg-[#ecf8f5] text-[#16803c]" : "bg-[#fef2f2] text-[#dc2626]"}`}>
       <ArrowUp className={`h-3 w-3 ${v < 0 ? "rotate-180" : ""}`} /> {Math.abs(v)}%
     </span>
   );

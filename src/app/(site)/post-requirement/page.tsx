@@ -31,7 +31,7 @@ export default async function PostRequirementPage({ searchParams }: Props) {
             <RequirementForm categories={cats} defaultType={type} defaultCategory={q.category} />
           </section>
           <aside className="space-y-5">
-            <section className="rounded-2xl border border-[#d6ecdc] bg-mint-50 p-5">
+            <section className="rounded-2xl border border-[#cfe9e2] bg-mint-50 p-5">
               <h2 className="text-[17px] font-bold text-ink">How it works</h2>
               <ul className="mt-3 space-y-2.5">
                 {["Post your requirement in 1 minute", "Our team checks and shares it with matching providers", "Get calls & WhatsApp quotes", "Compare and hire directly – no commission"].map((t) => (

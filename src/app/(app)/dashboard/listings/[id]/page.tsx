@@ -62,7 +62,7 @@ export default async function SellerListingPage({ params, searchParams }: { para
           {land.status === "pending" ? "Listing submitted! Our team will verify your documents and publish it shortly." : land.status === "draft" ? "Draft saved." : "Listing saved successfully."}
         </p>
       )}
-      <Link href="/dashboard/listings" className="inline-flex items-center gap-2 text-[14.5px] text-[#374151] hover:text-brand">
+      <Link href="/dashboard/listings" className="inline-flex items-center gap-2 text-[14.5px] text-[#334155] hover:text-brand">
         <ArrowLeft className="h-4 w-4" /> Back to My Listings
       </Link>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
@@ -124,7 +124,7 @@ export default async function SellerListingPage({ params, searchParams }: { para
 
       <Card className="mt-6">
         <h2 className="flex items-center gap-2 text-[19px] font-semibold text-ink">
-          <ChartColumn className="h-5 w-5 text-brand" /> Listing Performance <span className="text-[#9ca3af]">(This Month)</span>
+          <ChartColumn className="h-5 w-5 text-brand" /> Listing Performance <span className="text-[#94a3b8]">(This Month)</span>
         </h2>
         <dl className="mt-5 grid grid-cols-2 gap-y-5 sm:grid-cols-5 sm:divide-x sm:divide-line">
           {[
@@ -234,7 +234,7 @@ export default async function SellerListingPage({ params, searchParams }: { para
                         {inv.city ?? inv.district}, {inv.state ?? "Maharashtra"}
                       </p>
                       <p className="text-[12.5px] text-ink">Budget: {budgetLabel(inv.preferences?.budgetMin, inv.preferences?.budgetMax)}</p>
-                      {i.message && <p className="mt-1 rounded-md bg-[#f9fafb] px-2 py-1 text-[12.5px] italic text-body">“{i.message}”</p>}
+                      {i.message && <p className="mt-1 rounded-md bg-[#f8fafc] px-2 py-1 text-[12.5px] italic text-body">“{i.message}”</p>}
                       <div className="mt-2 flex items-center justify-between gap-2">
                         <span className="flex items-center gap-1 text-[11.5px] text-muted">
                           <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" /> Interested {timeAgo(i.createdAt)}
@@ -269,7 +269,7 @@ export default async function SellerListingPage({ params, searchParams }: { para
               <QualityRing value={quality} size={96} />
               <ul className="flex-1 space-y-2 border-l border-line pl-6">
                 {checks.map((c) => (
-                  <li key={c.label} className="flex items-center justify-between text-[13px] text-[#374151]">
+                  <li key={c.label} className="flex items-center justify-between text-[13px] text-[#334155]">
                     {c.label}
                     {c.ok ? <CheckCircle2 className="h-4 w-4 fill-[#16803c] text-white" /> : <XCircle className="h-4 w-4 fill-[#f59e0b] text-white" />}
                   </li>
@@ -289,7 +289,7 @@ export default async function SellerListingPage({ params, searchParams }: { para
                 const Icon = I as typeof User;
                 return (
                   <li key={t as string}>
-                    <Link href={href as string} className="flex items-center gap-3 rounded-xl bg-[#f9fafb] p-3 hover:bg-mint-50">
+                    <Link href={href as string} className="flex items-center gap-3 rounded-xl bg-[#f8fafc] p-3 hover:bg-mint-50">
                       <span className="flex h-8 w-8 items-center justify-center rounded-full bg-mint text-brand">
                         <Icon className="h-4 w-4" />
                       </span>
@@ -315,7 +315,7 @@ export default async function SellerListingPage({ params, searchParams }: { para
                 ["Calls Received", perf.calls.value, perf.calls.change],
                 ["Documents Viewed", land.stats.docViews, null],
               ].map(([l, v, c]) => (
-                <li key={l as string} className="flex items-center justify-between text-[#374151]">
+                <li key={l as string} className="flex items-center justify-between text-[#334155]">
                   {l as string}
                   <span className="flex items-center gap-2 font-semibold text-ink">
                     {v as number} {c !== null && <Trend v={c as number} />}

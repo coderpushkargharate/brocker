@@ -24,7 +24,7 @@ export function Pagination({ page, pages, total, pageSize, hrefFor, noun = "land
             <ChevronLeft className="h-4 w-4" />
           </Link>
         ) : (
-          <span className={`${box} bg-[#f3f4f6] text-[#9ca3af]`} aria-hidden>
+          <span className={`${box} bg-[#f1f5f9] text-[#94a3b8]`} aria-hidden>
             <ChevronLeft className="h-4 w-4" />
           </span>
         )}
@@ -44,7 +44,7 @@ export function Pagination({ page, pages, total, pageSize, hrefFor, noun = "land
             <ChevronRight className="h-4 w-4" />
           </Link>
         ) : (
-          <span className={`${box} bg-[#f3f4f6] text-[#9ca3af]`} aria-hidden>
+          <span className={`${box} bg-[#f1f5f9] text-[#94a3b8]`} aria-hidden>
             <ChevronRight className="h-4 w-4" />
           </span>
         )}

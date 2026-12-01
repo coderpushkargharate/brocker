@@ -60,10 +60,10 @@ export default async function AdminLeads({ searchParams }: Props) {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2 text-[15.5px] font-semibold text-ink">
-                    <span className="chip bg-[#f3f4f6] text-[#374151]">{KIND[l.kind]}</span>
+                    <span className="chip bg-[#f1f5f9] text-[#334155]">{KIND[l.kind]}</span>
                     {l.name}
                     <span className={`chip capitalize ${CHIP[l.status]}`}>{l.status}</span>
-                    {l.published && <span className="chip bg-[#dcf3e8] text-brand">On “Find Work”</span>}
+                    {l.published && <span className="chip bg-[#dff3ee] text-brand">On “Find Work”</span>}
                     <span className="text-[12.5px] font-normal text-muted">{timeAgo(l.createdAt)}</span>
                   </p>
                   <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-body">
@@ -95,7 +95,7 @@ export default async function AdminLeads({ searchParams }: Props) {
                     {l.budget && <>Budget {l.budget} • </>}
                     {l.startDate && <>Start {l.startDate}</>}
                   </p>
-                  {l.message && <p className="mt-1.5 whitespace-pre-line rounded-lg bg-[#f9fafb] p-2.5 text-[13.5px] text-body">{l.message}</p>}
+                  {l.message && <p className="mt-1.5 whitespace-pre-line rounded-lg bg-[#f8fafc] p-2.5 text-[13.5px] text-body">{l.message}</p>}
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {(["new", "contacted", "closed"] as const)

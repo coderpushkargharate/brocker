@@ -73,7 +73,7 @@ export function Footer() {
               <Leaf className="h-5 w-5" fill="currentColor" />
             </span>
             <span className="text-[21px] font-bold">
-              Agri<span className="text-[#7ed957]">Land</span>
+              Agri<span className="text-[#fbbf24]">Land</span>
             </span>
           </Link>
           <p className="mt-4 max-w-[320px] text-[13.5px] leading-relaxed text-white/75">
@@ -82,16 +82,16 @@ export function Footer() {
           <ul className="mt-5 space-y-2.5 text-[13.5px] text-white/85">
             <li>
               <a href={site.supportPhoneHref} className="inline-flex min-h-6 items-center gap-2 hover:text-white">
-                <Phone className="h-4 w-4 text-[#7ed957]" /> {site.supportPhone}
+                <Phone className="h-4 w-4 text-[#fbbf24]" /> {site.supportPhone}
               </a>
             </li>
             <li>
               <a href={`mailto:${site.email}`} className="inline-flex min-h-6 items-center gap-2 hover:text-white">
-                <Mail className="h-4 w-4 text-[#7ed957]" /> {site.email}
+                <Mail className="h-4 w-4 text-[#fbbf24]" /> {site.email}
               </a>
             </li>
             <li className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7ed957]" /> {site.legal.address || site.legal.city}
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#fbbf24]" /> {site.legal.address || site.legal.city}
             </li>
           </ul>
           <InstallButton className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg border border-white/25 px-4 text-[13.5px] font-semibold text-white hover:bg-white/10" />
@@ -108,7 +108,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 md:col-span-4">
           {COLUMNS.map((c) => (
             <nav key={c.title} aria-label={c.title}>
-              <h2 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#7ed957]">{c.title}</h2>
+              <h2 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#fbbf24]">{c.title}</h2>
               <ul className="mt-4 space-y-1">
                 {c.links.map(([href, label]) => (
                   <li key={href}>

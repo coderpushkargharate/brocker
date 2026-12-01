@@ -25,7 +25,7 @@ export function Select({ value, onChange, options, label, className = "", icon }
   return (
     <div className={`relative ${className}`}>
       {icon && <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink">{icon}</span>}
-      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className={`h-[42px] w-full appearance-none rounded-lg border border-[#d1d5db] bg-white pr-9 text-[14.5px] text-ink outline-none focus:border-leaf ${icon ? "pl-10" : "pl-3.5"}`}>
+      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className={`h-[42px] w-full appearance-none rounded-lg border border-[#cbd5e1] bg-white pr-9 text-[14.5px] text-ink outline-none focus:border-leaf ${icon ? "pl-10" : "pl-3.5"}`}>
         {options.map((o) => (
           <option key={o.v} value={o.v}>
             {o.l}
@@ -226,7 +226,7 @@ export function WorkerFilters({ q, skills, villages, exps }: { q: Q; skills: [st
         {check("verified", "Verified Profiles")}
       </div>
       <h3 className="mt-5 text-[14.5px] font-semibold text-ink">Daily Wage Range</h3>
-      <div className="relative mt-4 h-1.5 rounded-full bg-[#e5e7eb]">
+      <div className="relative mt-4 h-1.5 rounded-full bg-[#e2e8f0]">
         <div className="absolute h-1.5 rounded-full bg-brand" style={{ left: `${pct(wage[0])}%`, right: `${100 - pct(wage[1])}%` }} />
         <input type="range" aria-label="Minimum wage" min={WAGE_MIN} max={WAGE_MAX} step={50} value={wage[0]} onChange={(e) => setW([Math.min(+e.target.value, wage[1] - 50), wage[1]])} className={thumb} />
         <input type="range" aria-label="Maximum wage" min={WAGE_MIN} max={WAGE_MAX} step={50} value={wage[1]} onChange={(e) => setW([wage[0], Math.max(+e.target.value, wage[0] + 50)])} className={thumb} />

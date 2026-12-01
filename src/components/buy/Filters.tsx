@@ -28,7 +28,7 @@ function DualRange({ min, max, step, value, onChange }: { min: number; max: numb
   const thumb =
     "pointer-events-none absolute inset-0 h-1.5 w-full appearance-none bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-brand [&::-webkit-slider-thumb]:shadow [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-brand";
   return (
-    <div className="relative mt-4 h-1.5 rounded-full bg-[#e5e7eb]">
+    <div className="relative mt-4 h-1.5 rounded-full bg-[#e2e8f0]">
       <div className="absolute h-1.5 rounded-full bg-brand" style={{ left: `${pct(value[0])}%`, right: `${100 - pct(value[1])}%` }} />
       <input type="range" aria-label="Minimum" min={min} max={max} step={step} value={value[0]} onChange={(e) => onChange([Math.min(+e.target.value, value[1] - step), value[1]])} className={thumb} />
       <input type="range" aria-label="Maximum" min={min} max={max} step={step} value={value[1]} onChange={(e) => onChange([value[0], Math.max(+e.target.value, value[0] + step)])} className={thumb} />
@@ -39,7 +39,7 @@ function DualRange({ min, max, step, value, onChange }: { min: number; max: numb
 function Select({ value, onChange, options, label }: { value: string; onChange: (v: string) => void; options: { v: string; l: string }[]; label: string }) {
   return (
     <div className="relative mt-3">
-      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className="h-[42px] w-full appearance-none rounded-lg border border-[#d1d5db] bg-white px-3.5 text-[15px] text-ink outline-none focus:border-leaf">
+      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className="h-[42px] w-full appearance-none rounded-lg border border-[#cbd5e1] bg-white px-3.5 text-[15px] text-ink outline-none focus:border-leaf">
         {options.map((o) => (
           <option key={o.v} value={o.v}>
             {o.l}

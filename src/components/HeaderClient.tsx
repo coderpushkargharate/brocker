@@ -57,7 +57,7 @@ export function HeaderClient({ user, unread, hidden = [] }: { user: U; unread: n
         <nav aria-label="Main" className="hidden h-full items-center gap-4 lg:flex xl:gap-6 2xl:gap-7">
           {VISIBLE_NAV.map((n) => {
             const on = active === n.href;
-            const cls = `relative flex h-full items-center gap-1 whitespace-nowrap text-[14.5px] font-medium transition-colors xl:text-[15.5px] ${on ? "text-brand" : "text-[#374151] hover:text-brand"}`;
+            const cls = `relative flex h-full items-center gap-1 whitespace-nowrap text-[14.5px] font-medium transition-colors xl:text-[15.5px] ${on ? "text-brand" : "text-[#334155] hover:text-brand"}`;
             const label = n.short ? (
               <>
                 <span className="2xl:hidden">{n.short}</span>
@@ -101,7 +101,7 @@ export function HeaderClient({ user, unread, hidden = [] }: { user: U; unread: n
 
         <div className="flex items-center gap-3">
           {postHref && (
-            <Link href={postHref} prefetch={false} className="btn hidden h-11 rounded-lg border-2 border-brand bg-white px-3 text-[14.5px] text-brand hover:bg-mint-50 sm:inline-flex xl:px-4">
+            <Link href={postHref} prefetch={false} className="btn btn-gold hidden h-11 rounded-lg px-3 text-[14.5px] sm:inline-flex xl:px-4">
               <Plus className="h-4 w-4" /> Free Post Property
             </Link>
           )}
@@ -197,7 +197,7 @@ export function HeaderClient({ user, unread, hidden = [] }: { user: U; unread: n
               </Link>
             )}
             {postHref && (
-              <Link href={postHref} prefetch={false} className="btn mt-2 h-11 border-2 border-brand bg-white text-brand">
+              <Link href={postHref} prefetch={false} className="btn btn-gold mt-2 h-11">
                 <Plus className="h-4 w-4" /> Free Post Property
               </Link>
             )}

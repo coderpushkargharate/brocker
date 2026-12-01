@@ -68,7 +68,7 @@ function Section({ n, icon, title, sub, children }: { n: number; icon: React.Rea
   return (
     <section className="rounded-2xl border border-line bg-white p-5 sm:p-6">
       <div className="flex gap-4">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1f2937] text-[14px] font-semibold text-white">{n}</span>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1e293b] text-[14px] font-semibold text-white">{n}</span>
         <div className="min-w-0 flex-1">
           <h2 className="flex items-center gap-2 text-[17px] font-semibold text-ink">
             <span className="text-muted">{icon}</span> {title}
@@ -217,7 +217,7 @@ export function ListingForm({ land, isAdmin, owners, backHref = "/dashboard" }: 
       <input type="hidden" name="lng" value={f.lng} />
       <input ref={photoInput} type="file" name="photos" multiple accept="image/*" className="hidden" tabIndex={-1} aria-hidden />
 
-      <Link href={backHref} className="inline-flex items-center gap-2 text-[15px] text-[#374151] hover:text-brand">
+      <Link href={backHref} className="inline-flex items-center gap-2 text-[15px] text-[#334155] hover:text-brand">
         <ArrowLeft className="h-4 w-4" /> Back to My Listings
       </Link>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
@@ -297,25 +297,25 @@ export function ListingForm({ land, isAdmin, owners, backHref = "/dashboard" }: 
               <Req />
             </p>
             <div className="overflow-hidden rounded-xl border border-line">
-              <div className="relative h-[140px] bg-[#eef1f5]">
+              <div className="relative h-[140px] bg-[#f1f5f9]">
                 <svg viewBox="0 0 700 140" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
                   <path d="M0 60 C 200 50, 330 100, 520 100 S 640 120, 700 125" fill="none" stroke="#c8d3e3" strokeWidth="3" />
-                  <path d="M150 0 C 190 60, 220 110, 230 140" fill="none" stroke="#dfe3ea" strokeWidth="3" />
-                  <path d="M430 0 C 400 50, 410 100, 440 140" fill="none" stroke="#dfe3ea" strokeWidth="3" />
+                  <path d="M150 0 C 190 60, 220 110, 230 140" fill="none" stroke="#e2e8f0" strokeWidth="3" />
+                  <path d="M430 0 C 400 50, 410 100, 440 140" fill="none" stroke="#e2e8f0" strokeWidth="3" />
                 </svg>
-                <span className="absolute left-[42%] top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#1f2937] shadow-[0_0_0_8px_rgba(31,41,55,0.12)]">
-                  <MapPin className="h-5 w-5 fill-white text-[#1f2937]" />
+                <span className="absolute left-[42%] top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#1e293b] shadow-[0_0_0_8px_rgba(31,41,55,0.12)]">
+                  <MapPin className="h-5 w-5 fill-white text-[#1e293b]" />
                 </span>
                 <button type="button" onClick={() => setShowCoords((s) => !s)} className="absolute bottom-4 right-3 rounded-md border border-line bg-white px-3 py-1.5 text-[13px] text-ink shadow-sm hover:bg-mint-50">
                   Adjust Location
                 </button>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-[13px]">
-                <span className="flex items-center gap-2 text-[#374151]">
+                <span className="flex items-center gap-2 text-[#334155]">
                   <LocateFixed className="h-4 w-4 text-brand" /> Location: {[f.village, f.district, f.state].filter(Boolean).join(", ") || "Not set"}
                   {f.lat && f.lng && <span className="text-muted">({f.lat}, {f.lng})</span>}
                 </span>
-                <button type="button" onClick={useMyLocation} className="flex items-center gap-1 text-[#374151] hover:text-brand">
+                <button type="button" onClick={useMyLocation} className="flex items-center gap-1 text-[#334155] hover:text-brand">
                   <Plus className="h-4 w-4" /> Use Current Location
                 </button>
               </div>
@@ -363,7 +363,7 @@ export function ListingForm({ land, isAdmin, owners, backHref = "/dashboard" }: 
                 <div key={src} className="relative aspect-[108/89] overflow-hidden rounded-lg bg-mint">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt="" className="h-full w-full object-cover" />
-                  <button type="button" onClick={() => setKept((k) => k.filter((x) => x !== src))} aria-label="Remove photo" className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#1f2937]/80 text-white">
+                  <button type="button" onClick={() => setKept((k) => k.filter((x) => x !== src))} aria-label="Remove photo" className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#1e293b]/80 text-white">
                     <X className="h-3 w-3" />
                   </button>
                 </div>
@@ -372,7 +372,7 @@ export function ListingForm({ land, isAdmin, owners, backHref = "/dashboard" }: 
                 <div key={src} className="relative aspect-[108/89] overflow-hidden rounded-lg bg-mint">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt="" className="h-full w-full object-cover" />
-                  <button type="button" onClick={() => setFiles((fs) => fs.filter((_, j) => j !== i))} aria-label="Remove photo" className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#1f2937]/80 text-white">
+                  <button type="button" onClick={() => setFiles((fs) => fs.filter((_, j) => j !== i))} aria-label="Remove photo" className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#1e293b]/80 text-white">
                     <X className="h-3 w-3" />
                   </button>
                 </div>
@@ -435,7 +435,7 @@ export function ListingForm({ land, isAdmin, owners, backHref = "/dashboard" }: 
                       </div>
                       {st === "verified" ? <CheckCircle2 className="h-4 w-4 fill-[#16803c] text-white" /> : <FileText className="h-4 w-4 text-muted" />}
                     </div>
-                    <label className="mt-4 flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#9ca3af] bg-white text-[13px] text-ink hover:bg-mint-50">
+                    <label className="mt-4 flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#94a3b8] bg-white text-[13px] text-ink hover:bg-mint-50">
                       <Upload className="h-3.5 w-3.5" /> {st === "missing" ? "Upload" : "Replace"}
                       <input
                         type="file"
@@ -480,7 +480,7 @@ export function ListingForm({ land, isAdmin, owners, backHref = "/dashboard" }: 
               </div>
               <div>
                 <p className="label">Price per Acre (Auto)</p>
-                <div className="input flex items-center bg-[#f3f4f6] text-[16px] font-bold">
+                <div className="input flex items-center bg-[#f1f5f9] text-[16px] font-bold">
                   {perAcre ? inr(perAcre) : "₹0"} <span className="ml-1 text-[12.5px] font-normal text-muted">/ Acre</span>
                 </div>
               </div>
@@ -625,7 +625,7 @@ export function ListingForm({ land, isAdmin, owners, backHref = "/dashboard" }: 
               </p>
               <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
                 {checks.map(([l, ok]) => (
-                  <li key={l} className={`flex items-center gap-1.5 text-[13px] ${ok ? "text-[#374151]" : "text-[#b45309]"}`}>
+                  <li key={l} className={`flex items-center gap-1.5 text-[13px] ${ok ? "text-[#334155]" : "text-[#b45309]"}`}>
                     {ok ? <Check className="h-3.5 w-3.5 text-[#16803c]" /> : <X className="h-3.5 w-3.5" />} {l}
                   </li>
                 ))}
@@ -658,7 +658,7 @@ export function ListingForm({ land, isAdmin, owners, backHref = "/dashboard" }: 
                     <ImageIcon className="mr-2 h-5 w-5" /> Your cover photo
                   </span>
                 )}
-                <span className="chip absolute left-3 top-3 rounded bg-[#1f2937]/85 text-[11px] font-medium text-white">
+                <span className="chip absolute left-3 top-3 rounded bg-[#1e293b]/85 text-[11px] font-medium text-white">
                   <Check className="h-3 w-3" /> VERIFIED LAND
                 </span>
                 <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-white">
@@ -666,12 +666,12 @@ export function ListingForm({ land, isAdmin, owners, backHref = "/dashboard" }: 
                 </span>
               </div>
               {allImages.length > 1 && (
-                <div className="grid grid-cols-5 gap-1.5 bg-[#f3f4f6] p-2">
+                <div className="grid grid-cols-5 gap-1.5 bg-[#f1f5f9] p-2">
                   {allImages.slice(1, 5).map((src) => (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img key={src} src={src} alt="" className="aspect-[96/46] w-full rounded object-cover" />
                   ))}
-                  {allImages.length > 5 && <span className="flex aspect-[96/46] items-center justify-center rounded bg-[#6b7280] text-center text-[10px] font-semibold leading-tight text-white">+{allImages.length - 5}<br />More Photos</span>}
+                  {allImages.length > 5 && <span className="flex aspect-[96/46] items-center justify-center rounded bg-[#64748b] text-center text-[10px] font-semibold leading-tight text-white">+{allImages.length - 5}<br />More Photos</span>}
                 </div>
               )}
               <div className="p-4">
@@ -696,7 +696,7 @@ export function ListingForm({ land, isAdmin, owners, backHref = "/dashboard" }: 
                   </div>
                 </dl>
                 <p className="mt-4 text-[13.5px] font-semibold text-ink">Land Highlights</p>
-                <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[12.5px] text-[#374151]">
+                <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[12.5px] text-[#334155]">
                   {[f.soilType && `${f.soilType.replace(" Soil", "")} ${/fertile/i.test(highlights.join()) ? "Fertile " : ""}Soil`, ...highlights.filter((h) => h !== "Fertile Soil")].filter(Boolean).slice(0, 6).map((h) => (
                     <li key={h as string} className="flex items-center gap-1.5">
                       <span className="text-[#16803c]">{highlightIcons[h as string] ?? <Sprout className="h-3.5 w-3.5" />}</span>

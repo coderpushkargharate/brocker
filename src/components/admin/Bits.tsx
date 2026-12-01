@@ -9,7 +9,7 @@ export const PROFILE_CHIP: Record<ProfileStatus, string> = {
 export const STATUS_CHIP: Record<LandStatus, string> = {
   active: "bg-[#dcfce7] text-[#166534]",
   pending: "bg-[#fef3c7] text-[#92400e]",
-  draft: "bg-[#f3f4f6] text-[#374151]",
+  draft: "bg-[#f1f5f9] text-[#334155]",
   rejected: "bg-[#fee2e2] text-[#991b1b]",
   sold: "bg-[#dbeafe] text-[#1e40af]",
 };

@@ -80,12 +80,12 @@ const SERVICE_ICONS = [Map, Drill, FileSearch];
 
 // one soft colour per service card: card tint, border, top strip, icon tile
 const SERVICE_COLORS = [
-  { card: "from-[#ecfdf3] to-white border-[#bbf7d0]", bar: "bg-[#16a34a]", icon: "bg-[#16a34a] text-white" },
+  { card: "from-[#ecf8f5] to-white border-[#c8e6de]", bar: "bg-brand", icon: "bg-brand text-white" },
   { card: "from-[#eff6ff] to-white border-[#bfdbfe]", bar: "bg-[#2563eb]", icon: "bg-[#2563eb] text-white" },
   { card: "from-[#fff7ed] to-white border-[#fed7aa]", bar: "bg-[#ea580c]", icon: "bg-[#ea580c] text-white" },
-  { card: "from-[#faf5ff] to-white border-[#e9d5ff]", bar: "bg-[#9333ea]", icon: "bg-[#9333ea] text-white" },
+  { card: "from-[#faf5ff] to-white border-[#ddd6fe]", bar: "bg-[#7c3aed]", icon: "bg-[#7c3aed] text-white" },
   { card: "from-[#fefce8] to-white border-[#fde68a]", bar: "bg-[#ca8a04]", icon: "bg-[#ca8a04] text-white" },
-  { card: "from-[#f0fdfa] to-white border-[#99f6e4]", bar: "bg-[#0d9488]", icon: "bg-[#0d9488] text-white" },
+  { card: "from-[#ecfeff] to-white border-[#bfdbfe]", bar: "bg-[#0891b2]", icon: "bg-[#0891b2] text-white" },
 ];
 
 export function LandServices() {
@@ -131,7 +131,7 @@ const WHY = [
 
 export function WhyChoose() {
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-[#cfe9d7] bg-mint-50 p-6 sm:p-8">
+    <div className="relative overflow-hidden rounded-3xl border border-[#c8e6de] bg-mint-50 p-6 sm:p-8">
       <h2 className="text-[26px] font-bold text-ink">Why Choose AgriLand?</h2>
       <p className="mt-2 max-w-[460px] text-[13px] text-brand">A trusted platform for investors and farmers, built on transparency and genuine connections.</p>
       <ul className="relative z-10 mt-6 grid gap-4 sm:grid-cols-2">
@@ -171,7 +171,7 @@ function Steps({ items }: { items: { t: string; d: string }[] }) {
 
 export function HowItWorks() {
   return (
-    <div className="rounded-3xl border border-[#cfe9d7] bg-mint-50 p-6 sm:p-8">
+    <div className="rounded-3xl border border-[#c8e6de] bg-mint-50 p-6 sm:p-8">
       <h2 className="text-[26px] font-bold text-ink">How It Works</h2>
       <p className="mt-2 text-[13px] text-body">Simple steps for a smoother and safer experience.</p>
       <div className="mt-6 grid gap-6 sm:grid-cols-2">

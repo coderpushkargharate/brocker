@@ -56,7 +56,7 @@ export function LandInfo({ land }: { land: Land }) {
       {rows.map((r, i) => (
         <div key={r.l} className={`flex items-center justify-between gap-3 py-3 ${i < rows.length - 2 ? "border-b border-line" : ""}`}>
           <dt className="flex items-center gap-2.5 text-[14px] text-muted">
-            <r.icon className={`h-4 w-4 ${i % 2 === 0 ? "text-brand" : "text-[#9ca3af]"}`} /> {r.l}
+            <r.icon className={`h-4 w-4 ${i % 2 === 0 ? "text-brand" : "text-[#94a3b8]"}`} /> {r.l}
           </dt>
           <dd className="text-[14px] font-semibold text-ink">{r.v || "—"}</dd>
         </div>
@@ -82,10 +82,10 @@ export function MapCard({ land }: { land: Land }) {
           </div>
         ))}
       </dl>
-      <div className="relative mt-4 h-[180px] overflow-hidden rounded-xl border border-line bg-[#eef1f5]">
+      <div className="relative mt-4 h-[180px] overflow-hidden rounded-xl border border-line bg-[#f1f5f9]">
         <svg viewBox="0 0 840 180" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
           <path d="M0 60 C 200 40, 300 110, 420 90 S 560 20, 640 35 S 780 100, 840 130" fill="none" stroke="#bcd3f2" strokeWidth="4" />
-          <path d="M60 180 C 250 130, 480 140, 650 150 S 720 100, 700 80" fill="none" stroke="#dfe3ea" strokeWidth="6" />
+          <path d="M60 180 C 250 130, 480 140, 650 150 S 720 100, 700 80" fill="none" stroke="#e2e8f0" strokeWidth="6" />
         </svg>
         <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#16803c] shadow-[0_0_0_6px_rgba(22,128,60,0.15)]">
           <MapPin className="h-5 w-5 fill-white text-[#16803c]" />
@@ -126,7 +126,7 @@ export function DocumentsGrid({ land, owner }: { land: Land; owner?: boolean }) 
         })}
       </ul>
       {allVerified ? (
-        <p className="mt-4 flex items-center gap-2 rounded-lg border border-[#b7e4c7] bg-[#ecfdf3] px-4 py-3 text-[13px] text-ink">
+        <p className="mt-4 flex items-center gap-2 rounded-lg border border-[#b7e4c7] bg-[#ecf8f5] px-4 py-3 text-[13px] text-ink">
           <CheckCircle2 className="h-5 w-5 fill-[#16803c] text-white" /> All documents are verified and safe. {owner ? "Your listing is 100% verified." : "This listing is 100% verified."}
         </p>
       ) : (

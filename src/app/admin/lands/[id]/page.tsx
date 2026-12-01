@@ -87,7 +87,7 @@ export default async function AdminLandReview({ params }: { params: Promise<{ id
                 [inr(perAcre(land.price, land.area)), "Per acre"],
                 [`${listingQuality(land)}%`, "Quality"],
               ].map(([v, k]) => (
-                <div key={k} className="rounded-lg bg-[#f9fafb] p-3">
+                <div key={k} className="rounded-lg bg-[#f8fafc] p-3">
                   <dd className="font-semibold text-ink">{v}</dd>
                   <dt className="text-[12px] text-muted">{k}</dt>
                 </div>
@@ -128,7 +128,7 @@ export default async function AdminLandReview({ params }: { params: Promise<{ id
                           </a>
                         )}
                         <form action={setDocumentStatusAction.bind(null, land.id, d.key, doc.status === "verified" ? "pending" : "verified")}>
-                          <button className={`rounded-md px-2 py-1 text-[12px] font-semibold ${doc.status === "verified" ? "bg-[#f3f4f6] text-[#374151]" : "bg-brand text-white"}`}>{doc.status === "verified" ? "Unverify" : "Verify"}</button>
+                          <button className={`rounded-md px-2 py-1 text-[12px] font-semibold ${doc.status === "verified" ? "bg-[#f1f5f9] text-[#334155]" : "bg-brand text-white"}`}>{doc.status === "verified" ? "Unverify" : "Verify"}</button>
                         </form>
                       </span>
                     )}

@@ -29,7 +29,7 @@ export default async function AdminCategories() {
                   <CatIcon name={c.icon} className="h-6 w-6 shrink-0 text-brand" />
                   <span className="min-w-0 flex-1">
                     <b className="block text-[15.5px] text-ink">
-                      {c.order}. {c.name} {!c.active && <span className="chip ml-1 bg-[#f3f4f6] text-[#374151]">Hidden</span>}
+                      {c.order}. {c.name} {!c.active && <span className="chip ml-1 bg-[#f1f5f9] text-[#334155]">Hidden</span>}
                     </b>
                     <span className="block truncate text-[12.5px] text-muted">
                       {used} {kind === "business" ? "businesses" : "workers"} • {c.subcategories.length} {kind === "labour" ? "skills" : "subcategories"} • /{c.id}

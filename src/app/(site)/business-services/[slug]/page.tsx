@@ -129,10 +129,10 @@ export default async function BusinessPage({ params }: Props) {
       {b.status !== "active" && <p className="bg-[#fef3c7] py-2 text-center text-[13.5px] font-medium text-[#92400e]">Admin preview – this listing is {b.status} and not visible to visitors.</p>}
 
       {/* banner */}
-      <section className="relative overflow-hidden bg-[#f3f6f4]">
+      <section className="relative overflow-hidden bg-[#f4f8f7]">
         <div className="absolute inset-y-0 right-0 w-full md:w-[65%]">
           <Img src={b.cover || businessImage(b)} alt="" fill priority sizes="65vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f3f6f4] via-[#f3f6f4]/85 to-[#f3f6f4]/10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f4f8f7] via-[#f4f8f7]/85 to-[#f4f8f7]/10" />
         </div>
         <div className="container-dash relative py-5">
           <Crumbs items={[{ name: "Business Services", href: "/business-services" }, ...(cat ? [{ name: cat.name, href: `/business-services?category=${cat.id}#results` }] : []), { name: b.name }]} />
@@ -170,7 +170,7 @@ export default async function BusinessPage({ params }: Props) {
                   </span>
                 ))}
                 {chips.length > 5 && (
-                  <a href="#products" className="rounded-md bg-[#dcf3e8] px-2.5 py-1 text-[12px] font-semibold text-brand">
+                  <a href="#products" className="rounded-md bg-[#dff3ee] px-2.5 py-1 text-[12px] font-semibold text-brand">
                     +{chips.length - 5} More
                   </a>
                 )}
@@ -310,7 +310,7 @@ export default async function BusinessPage({ params }: Props) {
         </div>
 
         <aside className="space-y-5 lg:pt-4">
-          <section id="enquiry" className="scroll-mt-28 rounded-2xl border border-[#d6ecdc] bg-gradient-to-b from-[#f2faf4] to-white p-5 shadow-card">
+          <section id="enquiry" className="scroll-mt-28 rounded-2xl border border-[#cfe9e2] bg-gradient-to-b from-[#f4faf8] to-white p-5 shadow-card">
             <h2 className="text-[21px] font-bold text-ink">Get a Quote / Enquiry</h2>
             <p className="mb-4 text-[13.5px] text-body">Fill in your details and we will get back to you.</p>
             <EnquiryForm target={t} items={b.services.map((s) => s.name)} itemLabel={material ? "Select Material" : "Select Service"} defaultDistrict={b.district} />

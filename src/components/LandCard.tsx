@@ -38,7 +38,7 @@ export function LandCard({ land, saved, match, badge = "verified" }: { land: Lan
           <SaveButton landId={land.id} saved={saved} variant="bookmark" className="mt-0.5" />
         </div>
         <p className="mt-1.5 flex items-center gap-1 text-[15px] text-body">
-          <MapPin className="h-4 w-4 shrink-0 fill-[#6b7280] text-white" /> {shortPlace(land)}
+          <MapPin className="h-4 w-4 shrink-0 fill-[#64748b] text-white" /> {shortPlace(land)}
         </p>
         <div className="mt-3 flex items-start justify-between">
           <span className="text-[16px] font-semibold text-ink">{areaLabel(land.area, land.areaUnit)}</span>
@@ -50,7 +50,7 @@ export function LandCard({ land, saved, match, badge = "verified" }: { land: Lan
           </span>
         </div>
         <div className="mt-4 flex items-center justify-between">
-          <span className="chip bg-[#e8f6ee] font-medium text-sea">{land.landType}</span>
+          <span className="chip bg-[#e3f4ef] font-medium text-sea">{land.landType}</span>
           <span className="chip rounded-full bg-match text-sea">{match}% Match</span>
         </div>
         <Link href={`/lands/${land.slug}`} className="btn btn-primary mt-3 h-[42px] w-full text-[15px]" aria-label={`View details of ${land.title}`}>

@@ -26,7 +26,7 @@ export function NavSwitch({ href, label, on, locked }: { href: string; label: st
       className="flex items-center gap-3 disabled:cursor-not-allowed"
     >
       {pending ? <Loader2 className="h-4 w-4 animate-spin text-muted" /> : <span className={`w-8 text-right text-[13px] font-semibold ${shown ? "text-brand" : "text-muted"}`}>{shown ? "ON" : "OFF"}</span>}
-      <span className={`relative h-7 w-12 rounded-full transition ${shown ? "bg-brand" : "bg-[#d1d5db]"} ${locked || pending ? "opacity-60" : ""}`}>
+      <span className={`relative h-7 w-12 rounded-full transition ${shown ? "bg-brand" : "bg-[#cbd5e1]"} ${locked || pending ? "opacity-60" : ""}`}>
         <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${shown ? "left-6" : "left-1"}`} />
       </span>
     </button>

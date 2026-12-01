@@ -76,7 +76,7 @@ export function PostForm({ initial, categories, others, siteUrl }: { initial: Po
             <label className="label" htmlFor="p-slug">
               URL
             </label>
-            <div className="flex items-center rounded-lg border border-line bg-[#f9fafb] focus-within:border-leaf">
+            <div className="flex items-center rounded-lg border border-line bg-[#f8fafc] focus-within:border-leaf">
               <span className="hidden shrink-0 pl-3 text-[13px] text-muted sm:inline">/blog/</span>
               <input
                 id="p-slug"
@@ -106,7 +106,7 @@ export function PostForm({ initial, categories, others, siteUrl }: { initial: Po
             <textarea id="p-content" name="content" rows={22} defaultValue={initial.content} className="input font-mono text-[14px] leading-relaxed" />
             <details className="mt-2 text-[13px] text-body">
               <summary className="cursor-pointer font-medium text-brand">Formatting help</summary>
-              <pre className="mt-2 overflow-x-auto rounded-lg bg-[#f3f4f6] p-3 text-[12.5px] leading-relaxed">{`## Section heading
+              <pre className="mt-2 overflow-x-auto rounded-lg bg-[#f1f5f9] p-3 text-[12.5px] leading-relaxed">{`## Section heading
 ### Sub heading
 **bold**, *italic*, \`code\`
 [link text](/buy-land)  or  [site](https://example.com)
@@ -121,12 +121,12 @@ export function PostForm({ initial, categories, others, siteUrl }: { initial: Po
         </Section>
 
         <Section title="Search engine & social sharing">
-          <div className="rounded-xl border border-line bg-[#f9fafb] p-4" aria-label="Google result preview">
-            <p className="truncate text-[12.5px] text-[#4d5156]">
+          <div className="rounded-xl border border-line bg-[#f8fafc] p-4" aria-label="Google result preview">
+            <p className="truncate text-[12.5px] text-[#475569]">
               {siteUrl.replace(/^https?:\/\//, "")} › blog › {shownSlug || "…"}
             </p>
             <p className="mt-0.5 truncate text-[18px] text-[#1a0dab]">{seoTitle || title || "Article title"} | AgriLand</p>
-            <p className="mt-0.5 line-clamp-2 text-[13.5px] text-[#4d5156]">{seoDesc || excerpt || "The summary will be used as the description."}</p>
+            <p className="mt-0.5 line-clamp-2 text-[13.5px] text-[#475569]">{seoDesc || excerpt || "The summary will be used as the description."}</p>
           </div>
           <div>
             <label className="label flex justify-between" htmlFor="p-seo-title">

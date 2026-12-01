@@ -39,7 +39,7 @@ export default function SellLandPage() {
           </h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {BENEFITS.map((b) => (
-              <li key={b.t} className="rounded-2xl border border-[#dcefe3] bg-gradient-to-b from-white to-[#f1f9f4] p-6">
+              <li key={b.t} className="rounded-2xl border border-[#d5ede6] bg-gradient-to-b from-white to-[#f3faf8] p-6">
                 <span className="icon-tile h-12 w-12">
                   <b.icon className="h-6 w-6" />
                 </span>
