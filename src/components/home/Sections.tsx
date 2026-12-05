@@ -6,11 +6,8 @@ import {
   CheckCircle2,
   ChevronDown,
   Crosshair,
-  Drill,
-  FileSearch,
   Handshake,
   Lock,
-  Map,
   MapPin,
   ShieldCheck,
   Sprout,
@@ -19,8 +16,11 @@ import {
   User,
   Users,
   FileCheck2,
+  PersonStanding,
+  Droplet,
+  FileText,
+  Timer,
 } from "lucide-react";
-import { SERVICES } from "../ServicesPromo";
 import { FAQS } from "@/lib/faqs";
 import { LAND_CATEGORIES } from "@/lib/config";
 
@@ -76,46 +76,58 @@ export function BuySellCards() {
   );
 }
 
-const SERVICE_ICONS = [Map, Drill, FileSearch];
+const LAND_SERVICES = [
+  { slug: "land-survey", img: "/images/land-svc/mojani.jpg", icon: PersonStanding, title: "Land Survey & Mojani", text: "Land measurement, boundary marking and government application support.", cta: "Explore Service", alt: "Surveyor total station instrument on agricultural land for Mojani" },
+  { slug: "borewell-setup", img: "/images/land-svc/borewell.jpg", icon: Droplet, title: "Water Search & Borewell", text: "Groundwater survey, borewell drilling and pump setup.", cta: "Book Service", alt: "Borewell drilling truck striking water on a farm" },
+  { slug: "title-search", img: "/images/land-svc/title.jpg", icon: FileText, title: "Land Title Search & Registration", text: "Title verification, ownership check and land registration assistance.", cta: "Get Assistance", alt: "7/12 utara document with registration stamp" },
+];
 
-// one soft colour per service card: card tint, border, top strip, icon tile
-const SERVICE_COLORS = [
-  { card: "from-[#ecf8f5] to-white border-[#c8e6de]", bar: "bg-brand", icon: "bg-brand text-white" },
-  { card: "from-[#eff6ff] to-white border-[#bfdbfe]", bar: "bg-[#2563eb]", icon: "bg-[#2563eb] text-white" },
-  { card: "from-[#fff7ed] to-white border-[#fed7aa]", bar: "bg-[#ea580c]", icon: "bg-[#ea580c] text-white" },
-  { card: "from-[#faf5ff] to-white border-[#ddd6fe]", bar: "bg-[#7c3aed]", icon: "bg-[#7c3aed] text-white" },
-  { card: "from-[#fefce8] to-white border-[#fde68a]", bar: "bg-[#ca8a04]", icon: "bg-[#ca8a04] text-white" },
-  { card: "from-[#ecfeff] to-white border-[#bfdbfe]", bar: "bg-[#0891b2]", icon: "bg-[#0891b2] text-white" },
+const SPECIALITIES = [
+  { icon: ShieldCheck, label: "Trusted Service" },
+  { icon: Handshake, label: "End-to-End Support" },
+  { icon: Timer, label: "Time-Saving Process" },
+  { icon: MapPin, label: "Local Expert Team" },
 ];
 
 export function LandServices() {
   return (
     <section aria-labelledby="services-h">
-      <p className="eyebrow mb-1.5">Our Land Services</p>
-      <h2 id="services-h" className="h2">
-        Our Land Services
+      <p className="eyebrow mb-2">Our Land Services</p>
+      <h2 id="services-h" lang="mr" className="text-center text-[22px] font-extrabold leading-snug text-brand sm:text-[30px] lg:text-[34px]">
+        जमीन, पाणी आणि कायदेशीर प्रक्रिया – एकाच ठिकाणी!
       </h2>
-      <p className="mt-1.5 text-[13.5px] text-body">Complete land solutions, all in one place. From documentation to development</p>
-      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {SERVICES.map((s, i) => {
-          const Icon = SERVICE_ICONS[i];
-          const c = SERVICE_COLORS[i % SERVICE_COLORS.length];
-          return (
-            <li key={s.slug}>
-              <Link
-                href={`/services#${s.slug}`}
-                className={`relative block h-full overflow-hidden rounded-2xl border bg-gradient-to-b p-7 transition hover:-translate-y-0.5 hover:shadow-soft ${c.card}`}
-              >
-                <span className={`absolute inset-x-0 top-0 h-1 ${c.bar}`} aria-hidden />
-                <span className={`flex h-14 w-14 items-center justify-center rounded-xl shadow-sm ${c.icon}`}>
-                  <Icon className="h-6 w-6" />
+      <span className="mx-auto mt-3 block h-[3px] w-20 rounded-full bg-[#f97316]" aria-hidden />
+
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {LAND_SERVICES.map((s) => (
+          <li key={s.slug}>
+            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#d6ece0] bg-gradient-to-b from-white to-[#f1faf4] shadow-[0_4px_14px_rgba(0,0,0,0.06)]">
+              <div className="relative aspect-[16/9] w-full">
+                <Image src={s.img} alt={s.alt} fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 400px" className="object-cover" />
+                <span className="absolute -bottom-6 left-5 flex h-12 w-12 items-center justify-center rounded-xl border-2 border-white bg-brand text-white shadow-md">
+                  <s.icon className="h-6 w-6" />
                 </span>
-                <h3 className="mt-8 text-[19px] font-semibold leading-snug text-ink">{s.title.replace("& Government", "& Government")}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-body">{s.text}</p>
-              </Link>
-            </li>
-          );
-        })}
+              </div>
+              <div className="flex flex-1 flex-col px-5 pb-5 pt-9">
+                <h3 className="text-[20px] font-bold leading-tight text-ink">{s.title}</h3>
+                <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-body">{s.text}</p>
+                <Link href={`/services#${s.slug}`} className="btn btn-primary mt-5 h-11 w-full rounded-lg text-[15px] font-semibold">
+                  {s.cta} <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <p className="eyebrow mb-2 mt-8">Our Specialities</p>
+      <ul className="grid grid-cols-2 gap-y-4 rounded-2xl border border-[#d6ece0] bg-[#f1faf4] px-3 py-4 sm:grid-cols-4 sm:divide-x sm:divide-[#cfe6d8]">
+        {SPECIALITIES.map((sp) => (
+          <li key={sp.label} className="flex items-center justify-center gap-2.5 px-2">
+            <sp.icon className="h-8 w-8 shrink-0 text-brand" strokeWidth={1.75} />
+            <span className="text-[14px] font-semibold leading-tight text-ink">{sp.label}</span>
+          </li>
+        ))}
       </ul>
     </section>
   );
