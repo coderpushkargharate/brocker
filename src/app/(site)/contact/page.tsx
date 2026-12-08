@@ -7,7 +7,7 @@ import { site } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Contact Us – Talk to Our Land Experts",
-  description: "Contact AgriLand for help buying or selling agricultural land, document verification, NA conversion, land survey and more. Call 1800-123-4567 or send us a message.",
+  description: "Contact Seloland for help buying or selling agricultural land, document verification, NA conversion, land survey and more. Call 1800-123-4567 or send us a message.",
   alternates: { canonical: "/contact" },
 };
 

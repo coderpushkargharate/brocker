@@ -17,7 +17,7 @@ const decode = (t: string) => {
 // Tag pages help visitors browse but overlap heavily with categories, so they are noindex (still followed).
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tag = decode((await params).tag);
-  return { title: `Articles tagged “${tag}”`, description: `AgriLand blog articles about ${tag}.`, robots: { index: false, follow: true }, alternates: { canonical: `/blog/tag/${tagSlug(tag)}` } };
+  return { title: `Articles tagged “${tag}”`, description: `Seloland blog articles about ${tag}.`, robots: { index: false, follow: true }, alternates: { canonical: `/blog/tag/${tagSlug(tag)}` } };
 }
 
 export default async function BlogTagPage({ params, searchParams }: Props) {

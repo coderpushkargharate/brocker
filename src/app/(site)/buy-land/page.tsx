@@ -38,7 +38,7 @@ export default async function BuyLandPage({ searchParams }: Props) {
       <section aria-labelledby="perks-h" className="container-dash pb-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow mb-1.5">Why buy on AgriLand</p>
+            <p className="eyebrow mb-1.5">Why buy on Seloland</p>
             <h2 id="perks-h" className="h2">
               Buy with confidence
             </h2>

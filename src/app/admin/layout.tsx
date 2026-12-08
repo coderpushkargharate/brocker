@@ -3,7 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { readDB } from "@/lib/db";
 import { AdminNav } from "@/components/admin/AdminNav";
 
-export const metadata: Metadata = { title: { default: "Admin", template: "%s | AgriLand Admin" }, robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: { default: "Admin", template: "%s | Seloland Admin" }, robots: { index: false, follow: false } };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser(["admin"], "/admin");

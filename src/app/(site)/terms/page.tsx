@@ -4,7 +4,7 @@ import { ContactLines, LegalPage, Operator } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "The terms that apply to using AgriLand to list, find, buy or sell agricultural land and to find local services and labour.",
+  description: "The terms that apply to using Seloland to list, find, buy or sell agricultural land and to find local services and labour.",
   alternates: { canonical: "/terms" },
 };
 
@@ -21,11 +21,11 @@ export default function Terms() {
       sections={[
         {
           id: "service",
-          title: "What AgriLand does",
+          title: "What Seloland does",
           body: (
             <>
               <p>
-                AgriLand is an online platform where landowners can list agricultural land, plots and farmhouses, buyers can find them and contact the owner, and local businesses and workers can be found for land-related services. We may also help with paid land services such as surveys or documentation, which are agreed separately.
+                Seloland is an online platform where landowners can list agricultural land, plots and farmhouses, buyers can find them and contact the owner, and local businesses and workers can be found for land-related services. We may also help with paid land services such as surveys or documentation, which are agreed separately.
               </p>
               <p>
                 <b>We are not a party to any sale.</b> Unless we agree otherwise in writing, we do not own the land listed, act as the seller&apos;s or buyer&apos;s agent, hold payments, or guarantee any transaction. Any deal is directly between buyer and seller.

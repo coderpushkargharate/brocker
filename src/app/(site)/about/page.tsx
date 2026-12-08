@@ -9,7 +9,7 @@ import { readDB } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "About Us – Agricultural Land Marketplace in Maharashtra",
-  description: "AgriLand connects genuine agricultural landowners with verified investors through secure, transparent and profitable land deals. Learn about our mission and verification process.",
+  description: "Seloland connects genuine agricultural landowners with verified investors through secure, transparent and profitable land deals. Learn about our mission and verification process.",
   alternates: { canonical: "/about" },
 };
 
@@ -23,14 +23,14 @@ export default async function AboutPage() {
   ];
   return (
     <>
-      <PageHero title="Where Farmers Find the Right Value, Investors Build the Right Future." sub="AgriLand is a trusted marketplace connecting agricultural landowners with genuine investors through secure, transparent, and profitable land deals." crumb={{ name: "About Us", href: "/about" }} />
+      <PageHero title="Where Farmers Find the Right Value, Investors Build the Right Future." sub="Seloland is a trusted marketplace connecting agricultural landowners with genuine investors through secure, transparent, and profitable land deals." crumb={{ name: "About Us", href: "/about" }} />
       <div className="container-x space-y-20 py-16">
         <section className="grid items-center gap-10 lg:grid-cols-2">
           <div>
             <p className="eyebrow mb-1.5">Our mission</p>
             <h2 className="h2">Fair value for farmers. Real opportunity for investors.</h2>
             <p className="mt-4 text-[15.5px] leading-relaxed text-body">
-              Selling agricultural land in India has traditionally meant brokers, unclear documents and unfair prices. We built AgriLand so farmers can list their land for free, get it verified, and talk directly to serious investors — while investors get the confidence of checked documents, exact locations and transparent pricing.
+              Selling agricultural land in India has traditionally meant brokers, unclear documents and unfair prices. We built Seloland so farmers can list their land for free, get it verified, and talk directly to serious investors — while investors get the confidence of checked documents, exact locations and transparent pricing.
             </p>
             <p className="mt-3 text-[15.5px] leading-relaxed text-body">From documentation to development, our team supports every step: land survey, title search & registration, NA conversion, borewell setup, compound walls and a trusted contractor network.</p>
             <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">

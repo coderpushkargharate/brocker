@@ -131,7 +131,7 @@ export function DocumentsGrid({ land, owner }: { land: Land; owner?: boolean }) 
         </p>
       ) : (
         <p className="mt-4 flex items-center gap-2 rounded-lg border border-[#fde68a] bg-[#fffbeb] px-4 py-3 text-[13px] text-ink">
-          <Info className="h-5 w-5 text-[#b45309]" /> Some documents are still being verified by the AgriLand team.
+          <Info className="h-5 w-5 text-[#b45309]" /> Some documents are still being verified by the Seloland team.
         </p>
       )}
     </>

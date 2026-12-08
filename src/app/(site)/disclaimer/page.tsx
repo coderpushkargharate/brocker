@@ -5,7 +5,7 @@ import { ContactLines, LegalPage } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Disclaimer",
-  description: "Important information about listings, verification, prices and land transactions on AgriLand.",
+  description: "Important information about listings, verification, prices and land transactions on Seloland.",
   alternates: { canonical: "/disclaimer" },
 };
 

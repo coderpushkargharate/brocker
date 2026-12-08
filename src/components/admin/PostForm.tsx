@@ -125,7 +125,7 @@ export function PostForm({ initial, categories, others, siteUrl }: { initial: Po
             <p className="truncate text-[12.5px] text-[#475569]">
               {siteUrl.replace(/^https?:\/\//, "")} › blog › {shownSlug || "…"}
             </p>
-            <p className="mt-0.5 truncate text-[18px] text-[#1a0dab]">{seoTitle || title || "Article title"} | AgriLand</p>
+            <p className="mt-0.5 truncate text-[18px] text-[#1a0dab]">{seoTitle || title || "Article title"} | Seloland</p>
             <p className="mt-0.5 line-clamp-2 text-[13.5px] text-[#475569]">{seoDesc || excerpt || "The summary will be used as the description."}</p>
           </div>
           <div>

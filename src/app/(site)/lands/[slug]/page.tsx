@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!l) return { title: "Land not found", robots: { index: false } };
   const where = `${l.taluka}, ${l.district}`;
   const title = `${l.title} – ${areaShort(l.area, l.areaUnit)} for Sale in ${where}`;
-  const description = `${areaShort(l.area, l.areaUnit)} ${l.landType.toLowerCase()} for sale in ${l.village}, ${where}, ${l.state} at ${inr(l.price)} (${inr(perAcre(l.price, l.area))}/acre). ${l.soilType}, ${l.waterSource} water, ${l.roadAccess.toLowerCase()}.${l.verified ? " Verified documents." : ""} Contact the farmer directly on AgriLand.`;
+  const description = `${areaShort(l.area, l.areaUnit)} ${l.landType.toLowerCase()} for sale in ${l.village}, ${where}, ${l.state} at ${inr(l.price)} (${inr(perAcre(l.price, l.area))}/acre). ${l.soilType}, ${l.waterSource} water, ${l.roadAccess.toLowerCase()}.${l.verified ? " Verified documents." : ""} Contact the farmer directly on Seloland.`;
   return {
     title,
     description,
@@ -100,7 +100,7 @@ export default async function LandPage({ params }: Props) {
     land.waterAvailability && `${land.waterAvailability} water${land.waterSource ? ` from ${land.waterSource.toLowerCase()}` : ""}`,
     land.roadAccess && `${land.roadAccess}${roadKm ? ` (${roadKm} km to main road)` : ""}`,
     land.electricity && `Electricity: ${land.electricity.toLowerCase()}`,
-    land.verified ? "Required documents checked by AgriLand" : "Documents under review",
+    land.verified ? "Required documents checked by Seloland" : "Documents under review",
   ].filter((w, i, a): w is string => Boolean(w) && a.indexOf(w) === i);
 
   const highlights = [

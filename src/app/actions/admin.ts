@@ -190,7 +190,7 @@ export async function resetUserPasswordAction(id: string): Promise<{ password?: 
     const u = db.users.find((x) => x.id === id);
     if (!u) return;
     u.passwordHash = hash;
-    db.notifications.push({ id: newId(), userId: u.id, kind: "system", text: "Your password was reset by AgriLand support. Please change it from My Profile.", link: "/dashboard/profile", read: false, createdAt: now() });
+    db.notifications.push({ id: newId(), userId: u.id, kind: "system", text: "Your password was reset by Seloland support. Please change it from My Profile.", link: "/dashboard/profile", read: false, createdAt: now() });
     audit(db, me, "reset-password", `${u.name} (${u.role})`);
   });
   return { password };

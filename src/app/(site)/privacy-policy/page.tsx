@@ -5,7 +5,7 @@ import { TRACKING_CONFIGURED } from "@/components/Consent";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How AgriLand collects, uses, shares and protects personal information of landowners, buyers, service providers and visitors.",
+  description: "How Seloland collects, uses, shares and protects personal information of landowners, buyers, service providers and visitors.",
   alternates: { canonical: "/privacy-policy" },
 };
 

@@ -1,7 +1,7 @@
 export const FAQS = [
   {
-    q: "Is AgriLand free for farmers?",
-    a: "Yes. Listing your agricultural land on AgriLand is completely free for farmers. You can add details, photos and documents, and receive investor interest without paying any listing fee.",
+    q: "Is Seloland free for farmers?",
+    a: "Yes. Listing your agricultural land on Seloland is completely free for farmers. You can add details, photos and documents, and receive investor interest without paying any listing fee.",
   },
   {
     q: "How do I list my agricultural land?",
@@ -21,10 +21,10 @@ export const FAQS = [
   },
   {
     q: "Do you help with NA conversion and registration?",
-    a: "Yes. AgriLand offers end-to-end services including land survey, title search & registration, NA conversion, borewell setup, compound wall construction and a trusted contractor network.",
+    a: "Yes. Seloland offers end-to-end services including land survey, title search & registration, NA conversion, borewell setup, compound wall construction and a trusted contractor network.",
   },
   {
-    q: "Which locations does AgriLand cover?",
+    q: "Which locations does Seloland cover?",
     a: "We currently list verified agricultural land across Maharashtra including Pune, Satara, Nashik, Kolhapur and Ahmednagar districts, and we are expanding to more regions across India.",
   },
 ];

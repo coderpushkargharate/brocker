@@ -7,7 +7,7 @@ import { FAQS } from "@/lib/faqs";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
-  description: "Answers to common questions about buying and selling agricultural land on AgriLand: listing, verification, documents, contacting farmers and land services.",
+  description: "Answers to common questions about buying and selling agricultural land on Seloland: listing, verification, documents, contacting farmers and land services.",
   alternates: { canonical: "/faq" },
 };
 
@@ -15,7 +15,7 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
-      <PageHero title="Frequently Asked Questions" sub="Everything you need to know about buying and selling agricultural land on AgriLand." crumb={{ name: "FAQs", href: "/faq" }} />
+      <PageHero title="Frequently Asked Questions" sub="Everything you need to know about buying and selling agricultural land on Seloland." crumb={{ name: "FAQs", href: "/faq" }} />
       <div className="container-x max-w-[900px] space-y-16 py-16">
         <FaqList items={FAQS} />
         <p className="text-center text-[15px] text-body">

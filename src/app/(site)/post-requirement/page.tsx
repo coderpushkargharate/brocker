@@ -8,7 +8,7 @@ import { HelpBox } from "@/components/services/BusinessForm";
 
 export const metadata: Metadata = {
   title: "Post Your Requirement – Get Quotes from Verified Providers",
-  description: "Need workers, building materials, JCB, borewell or a contractor? Post your requirement on AgriLand and get calls from verified local providers.",
+  description: "Need workers, building materials, JCB, borewell or a contractor? Post your requirement on Seloland and get calls from verified local providers.",
   alternates: { canonical: "/post-requirement" },
 };
 

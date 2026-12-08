@@ -146,7 +146,7 @@ export function WorkerForm({ categories, mode = "public", initial, helpPhone, he
           <Link href="/labour?tab=work#results" className="btn btn-primary h-11 px-6">
             See Work Near You
           </Link>
-          <a href={waLink(helpPhone, "Hello, I registered as a worker on AgriLand.")} target="_blank" rel="noopener noreferrer" className="btn btn-outline h-11 px-6">
+          <a href={waLink(helpPhone, "Hello, I registered as a worker on Seloland.")} target="_blank" rel="noopener noreferrer" className="btn btn-outline h-11 px-6">
             <WhatsAppIcon /> WhatsApp Support
           </a>
         </div>
@@ -559,7 +559,7 @@ export function WorkerForm({ categories, mode = "public", initial, helpPhone, he
                   {[
                     ["Create your profile", "Fill basic details and work information"],
                     ["Our team verifies your profile", "We check your information and photos"],
-                    ["Your profile goes live on AgriLand", "Customers can find and contact you"],
+                    ["Your profile goes live on Seloland", "Customers can find and contact you"],
                     ["Start getting work enquiries", "Direct calls and WhatsApp from customers"],
                   ].map(([t, d], i) => (
                     <li key={t} className="flex gap-2.5">

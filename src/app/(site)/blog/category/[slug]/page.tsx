@@ -15,7 +15,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const count = livePosts(db).filter((p) => p.categoryId === cat.id).length;
   return {
     title: `${cat.name} – Articles & Guides${page > 1 ? ` (Page ${page})` : ""}`,
-    description: cat.description || `Articles about ${cat.name.toLowerCase()} from the AgriLand blog.`,
+    description: cat.description || `Articles about ${cat.name.toLowerCase()} from the Seloland blog.`,
     alternates: { canonical: `/blog/category/${cat.id}${page > 1 ? `?page=${page}` : ""}` },
     // a category with no published articles is an empty page: keep it out of search results
     robots: count === 0 ? { index: false, follow: true } : undefined,

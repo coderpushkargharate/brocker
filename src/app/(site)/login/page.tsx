@@ -6,7 +6,7 @@ import { dashboardPath, getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "Log in",
-  description: "Log in to your AgriLand account to manage land listings, saved lands and investor interest.",
+  description: "Log in to your Seloland account to manage land listings, saved lands and investor interest.",
   alternates: { canonical: "/login" },
   robots: { index: false, follow: true },
 };

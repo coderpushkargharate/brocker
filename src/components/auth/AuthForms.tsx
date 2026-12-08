@@ -53,7 +53,7 @@ export function LoginForm({ next }: { next?: string }) {
         {pending && <Loader2 className="h-4 w-4 animate-spin" />} Log in
       </button>
       <p className="text-center text-[14px] text-body">
-        New to AgriLand?{" "}
+        New to Seloland?{" "}
         <Link href={`/signup${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="link">
           Create a free account
         </Link>

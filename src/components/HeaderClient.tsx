@@ -206,7 +206,7 @@ export function HeaderClient({ user, unread, hidden = [] }: { user: U; unread: n
                 <UserCircle2 className="h-5 w-5" /> Log in / Sign Up
               </Link>
             )}
-            <InstallButton className="btn btn-ghost mt-2 h-11" label="Install AgriLand App" />
+            <InstallButton className="btn btn-ghost mt-2 h-11" label="Install Seloland App" />
           </div>
         </nav>
       )}

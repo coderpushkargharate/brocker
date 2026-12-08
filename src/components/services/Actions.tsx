@@ -27,7 +27,7 @@ export function CallButton({ t, className = "", label = "Call" }: { t: ContactTa
 export function WhatsAppButton({ t, className = "", label = "WhatsApp", text }: { t: ContactTarget; className?: string; label?: string; text?: string }) {
   return (
     <a
-      href={waLink(t.whatsapp || t.phone, text ?? `Hello ${t.name}, I found your profile on AgriLand and would like to know more.`)}
+      href={waLink(t.whatsapp || t.phone, text ?? `Hello ${t.name}, I found your profile on Seloland and would like to know more.`)}
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackServiceAction(t.type, t.id, "whatsapp")}

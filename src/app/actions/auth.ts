@@ -85,7 +85,7 @@ export async function signupAction(_: FormState, fd: FormData): Promise<FormStat
       id: newId(),
       userId: user.id,
       kind: "system",
-      text: role === "farmer" ? "Welcome to AgriLand! Add your first land listing to reach genuine investors." : "Welcome to AgriLand! Set your land preferences to get better matches.",
+      text: role === "farmer" ? "Welcome to Seloland! Add your first land listing to reach genuine investors." : "Welcome to Seloland! Set your land preferences to get better matches.",
       link: role === "farmer" ? "/dashboard/listings/new" : "/dashboard#preferences",
       read: false,
       createdAt: new Date().toISOString(),

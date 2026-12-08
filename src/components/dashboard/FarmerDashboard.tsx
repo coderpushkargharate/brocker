@@ -277,7 +277,7 @@ export async function FarmerDashboard({ user }: { user: PublicUser }) {
           <div className="mt-5 flex gap-5">
             <span className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-lg bg-mint-50">
               <ShieldCheck className="h-11 w-11 fill-brand text-white" />
-              <span className="mt-1 rounded bg-brand px-1.5 text-[9px] font-semibold text-white">AgriLand</span>
+              <span className="mt-1 rounded bg-brand px-1.5 text-[9px] font-semibold text-white">Seloland</span>
             </span>
             <div className="flex-1">
               <p className="text-[14.5px] text-[#334155]">{anyVerified ? "Your active listings are verified and trusted." : "Get your listings verified to earn the certified badge."}</p>

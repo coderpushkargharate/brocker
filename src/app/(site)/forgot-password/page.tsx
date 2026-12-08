@@ -6,7 +6,7 @@ import { site } from "@/lib/config";
 export const metadata: Metadata = { title: "Forgot Password", robots: { index: false, follow: true }, alternates: { canonical: "/forgot-password" } };
 
 export default function ForgotPassword() {
-  const wa = `${site.whatsapp}${site.whatsapp.includes("?") ? "&" : "?"}text=${encodeURIComponent("Hello, I forgot my AgriLand password. Please help me reset it.")}`;
+  const wa = `${site.whatsapp}${site.whatsapp.includes("?") ? "&" : "?"}text=${encodeURIComponent("Hello, I forgot my Seloland password. Please help me reset it.")}`;
   return (
     <section className="bg-mint-50 py-14">
       <div className="container-x max-w-[560px]">

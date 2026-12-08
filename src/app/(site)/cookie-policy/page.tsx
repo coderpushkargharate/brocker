@@ -5,7 +5,7 @@ import { CookieSettingsLink, TRACKING_CONFIGURED } from "@/components/Consent";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
-  description: "The cookies and similar technologies AgriLand uses, why, and how to control them.",
+  description: "The cookies and similar technologies Seloland uses, why, and how to control them.",
   alternates: { canonical: "/cookie-policy" },
 };
 

@@ -7,7 +7,7 @@ import { ServicesPromo } from "@/components/ServicesPromo";
 
 export const metadata: Metadata = {
   title: "Sell Agricultural Land – List Your Farm Land Free",
-  description: "Sell your agricultural land faster to genuine verified investors. List your farm land free on AgriLand with photos, 7/12 documents and location, and get investor calls directly.",
+  description: "Sell your agricultural land faster to genuine verified investors. List your farm land free on Seloland with photos, 7/12 documents and location, and get investor calls directly.",
   alternates: { canonical: "/sell-land" },
 };
 
@@ -33,7 +33,7 @@ export default function SellLandPage() {
       </PageHero>
       <div className="container-x space-y-20 py-16">
         <section aria-labelledby="ben-h">
-          <p className="eyebrow mb-1.5">Why sell on AgriLand</p>
+          <p className="eyebrow mb-1.5">Why sell on Seloland</p>
           <h2 id="ben-h" className="h2">
             Everything you need to sell your land
           </h2>

@@ -1,10 +1,10 @@
-/* AgriLand service worker.
+/* Seloland service worker.
  * - Pages are always fetched from the network (they show login state and live listings); when offline,
  *   navigation falls back to /offline.html (self-contained: it needs no JS chunks that might not be cached).
  * - Hashed build assets are cached forever; images are cached and refreshed in the background.
  * - Admin, dashboard, API, auth and any non-GET request are never cached.
  * Bump VERSION to force clients onto a fresh cache. */
-const VERSION = "v2";
+const VERSION = "v3";
 const STATIC = `agri-static-${VERSION}`;
 const IMAGES = `agri-img-${VERSION}`;
 const PRECACHE = ["/offline.html", "/icons/icon-192.png", "/icons/icon-512.png", "/icon.svg"];

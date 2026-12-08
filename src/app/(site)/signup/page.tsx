@@ -6,7 +6,7 @@ import { dashboardPath, getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "Create a Free Account",
-  description: "Join AgriLand free to sell your agricultural land, or to buy verified farm land across Maharashtra.",
+  description: "Join Seloland free to sell your agricultural land, or to buy verified farm land across Maharashtra.",
   alternates: { canonical: "/signup" },
   robots: { index: false, follow: true },
 };

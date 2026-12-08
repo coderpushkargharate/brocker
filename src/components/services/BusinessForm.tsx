@@ -194,7 +194,7 @@ export function BusinessForm({
           <Link href="/business-services" className="btn btn-primary h-11 px-6">
             Browse Business Services
           </Link>
-          <a href={waLink(helpPhone, "Hello, I just listed my business on AgriLand.")} target="_blank" rel="noopener noreferrer" className="btn btn-outline h-11 px-6">
+          <a href={waLink(helpPhone, "Hello, I just listed my business on Seloland.")} target="_blank" rel="noopener noreferrer" className="btn btn-outline h-11 px-6">
             <WhatsAppIcon /> WhatsApp Support
           </a>
         </div>
@@ -557,7 +557,7 @@ export function BusinessForm({
         </Card>
 
         {/* step 6 */}
-        <Card step={6} id="step-6" title="Plans & Payment" sub="Choose how you want to appear on AgriLand.">
+        <Card step={6} id="step-6" title="Plans & Payment" sub="Choose how you want to appear on Seloland.">
           <div className="grid gap-4 sm:grid-cols-2">
             {[
               { v: "free", t: "Basic Listing", p: "Free", f: ["Business profile page", "Call & WhatsApp buttons", "Show in category search"] },
@@ -582,7 +582,7 @@ export function BusinessForm({
           {!admin && (
             <label className="mt-4 flex items-start gap-2.5 text-[13.5px] text-body">
               <input type="checkbox" name="agree" defaultChecked={s(init.agree) === "on"} className="check mt-0.5" />
-              <span>I confirm the details are correct and I agree to the AgriLand listing terms. My contact number will be shown to customers.</span>
+              <span>I confirm the details are correct and I agree to the Seloland listing terms. My contact number will be shown to customers.</span>
             </label>
           )}
           <button disabled={pending} className="btn btn-primary mt-5 h-12 w-full text-[16px] xl:hidden">
@@ -713,7 +713,7 @@ export function WhyList({ helpPhone, helpHours }: { helpPhone: string; helpHours
   return (
     <>
       <section className="rounded-2xl border border-[#cfe9e2] bg-mint-50 p-5">
-        <h2 className="text-[18px] font-bold text-ink">Why List on AgriLand?</h2>
+        <h2 className="text-[18px] font-bold text-ink">Why List on Seloland?</h2>
         <ul className="mt-3 space-y-3">
           {why.map(([I, t]) => (
             <li key={t} className="flex items-center gap-3 text-[14px] text-ink">
@@ -734,7 +734,7 @@ export function HelpBox({ helpPhone, helpHours }: { helpPhone: string; helpHours
   return (
     <section className="rounded-2xl border border-line bg-white p-5 shadow-card">
       <div className="flex items-center gap-3">
-        <a href={waLink(helpPhone, "Hello, I need help with AgriLand.")} target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white" aria-label="WhatsApp support">
+        <a href={waLink(helpPhone, "Hello, I need help with Seloland.")} target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white" aria-label="WhatsApp support">
           <Phone className="h-5 w-5" />
         </a>
         <span>
@@ -758,7 +758,7 @@ export function ListBusinessHeader({ loggedIn }: { loggedIn: boolean }) {
           <UserRoundPlus className="h-7 w-7" />
         </span>
         <div>
-          <h1 className="font-display text-[26px] font-extrabold leading-tight text-ink sm:text-[32px]">List Your Business on AgriLand</h1>
+          <h1 className="font-display text-[26px] font-extrabold leading-tight text-ink sm:text-[32px]">List Your Business on Seloland</h1>
           <p className="text-[15px] text-body">Get more enquiries, verified customers and grow your business.</p>
         </div>
       </div>

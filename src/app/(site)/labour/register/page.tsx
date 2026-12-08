@@ -8,7 +8,7 @@ import { WorkerForm } from "@/components/services/WorkerForm";
 
 export const metadata: Metadata = {
   title: "Register as a Worker – Get Work Near You",
-  description: "Masons, helpers, painters, plumbers, electricians, farm labour and labour groups: create your free profile on AgriLand and get direct calls and WhatsApp enquiries from local customers.",
+  description: "Masons, helpers, painters, plumbers, electricians, farm labour and labour groups: create your free profile on Seloland and get direct calls and WhatsApp enquiries from local customers.",
   alternates: { canonical: "/labour/register" },
 };
 
@@ -31,7 +31,7 @@ export default async function RegisterWorkerPage() {
         <div className="container-dash relative py-6 lg:py-8">
           <Crumbs items={[{ name: "Labour & Workforce", href: "/labour" }, { name: "Register as a Worker" }]} />
           <h1 className="mt-4 font-display text-[30px] font-extrabold leading-tight tracking-[-0.02em] text-ink sm:text-[42px]">
-            Register as a <span className="text-brand">Worker</span> on AgriLand
+            Register as a <span className="text-brand">Worker</span> on Seloland
           </h1>
           <p className="mt-2 max-w-[560px] text-[15.5px] text-ink">Create your profile and get work opportunities from local customers, contractors and businesses.</p>
           <ul className="mt-6 grid max-w-[880px] grid-cols-2 gap-4 rounded-2xl bg-white/85 p-4 backdrop-blur md:grid-cols-4">

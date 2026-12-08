@@ -27,7 +27,7 @@ export function EnquiryForm({ target, items, itemLabel = "Select Material", defa
     if (!f || !f.reportValidity()) return;
     const fd = new FormData(f);
     const g = (k: string) => String(fd.get(k) || "").trim();
-    const text = [`Hello ${target.name}, I found you on AgriLand.`, `Name: ${g("name")}`, `Mobile: ${g("phone")}`, g("item") && `${itemLabel.replace("Select ", "")}: ${g("item")}`, `Location: ${[g("taluka"), g("district")].filter(Boolean).join(", ")}`, g("message") && `Requirement: ${g("message")}`].filter(Boolean).join("\n");
+    const text = [`Hello ${target.name}, I found you on Seloland.`, `Name: ${g("name")}`, `Mobile: ${g("phone")}`, g("item") && `${itemLabel.replace("Select ", "")}: ${g("item")}`, `Location: ${[g("taluka"), g("district")].filter(Boolean).join(", ")}`, g("message") && `Requirement: ${g("message")}`].filter(Boolean).join("\n");
     // open WhatsApp right away (popup blockers allow it only inside the click), then save the enquiry
     window.open(waLink(target.whatsapp || target.phone, text), "_blank", "noopener");
     if (kindRef.current) kindRef.current.value = "enquiry";

@@ -6,7 +6,7 @@ import { BusinessForm } from "@/components/services/BusinessForm";
 
 export const metadata: Metadata = {
   title: "List Your Business – Get Enquiries from Local Customers",
-  description: "List your building material shop, contracting, JCB, borewell, garden or home service business on AgriLand. Free basic listing, verified badge and direct Call & WhatsApp enquiries.",
+  description: "List your building material shop, contracting, JCB, borewell, garden or home service business on Seloland. Free basic listing, verified badge and direct Call & WhatsApp enquiries.",
   alternates: { canonical: "/list-business" },
 };
 

@@ -293,7 +293,7 @@ export async function logCallAction(landId: string): Promise<{ phone: string }> 
     d.calls.push({ id: newId(), landId, fromUserId: user?.id, toUserId: l.ownerId, createdAt: now() });
     notify(d, { userId: l.ownerId, kind: "call", text: `${user ? user.name : "A visitor"} called you about ${l.title}.`, link: `/dashboard/listings/${l.id}` });
   });
-  // Visitors who are not logged in reach AgriLand support, which connects them to the farmer.
+  // Visitors who are not logged in reach Seloland support, which connects them to the farmer.
   return { phone: user && owner?.phone ? owner.phone.replace(/[^\d+]/g, "") : SUPPORT_DIGITS };
 }
 

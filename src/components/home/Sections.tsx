@@ -144,7 +144,7 @@ const WHY = [
 export function WhyChoose() {
   return (
     <div className="relative overflow-hidden rounded-3xl border border-[#c8e6de] bg-mint-50 p-6 sm:p-8">
-      <h2 className="text-[26px] font-bold text-ink">Why Choose AgriLand?</h2>
+      <h2 className="text-[26px] font-bold text-ink">Why Choose Seloland?</h2>
       <p className="mt-2 max-w-[460px] text-[13px] text-brand">A trusted platform for investors and farmers, built on transparency and genuine connections.</p>
       <ul className="relative z-10 mt-6 grid gap-4 sm:grid-cols-2">
         {WHY.map((w, i) => (
@@ -335,7 +335,7 @@ export function SellBanner() {
           <h2 id="sell-h" className="text-[24px] font-bold text-white drop-shadow sm:text-[25px]">
             Have Agricultural Land to Sell?
           </h2>
-          <p className="mt-1 text-[13px] text-white/90 drop-shadow">List your land on AgriLand and connect with interested investors.</p>
+          <p className="mt-1 text-[13px] text-white/90 drop-shadow">List your land on Seloland and connect with interested investors.</p>
         </div>
         <ul className="grid grid-cols-2 gap-x-8 gap-y-3 text-[13px] text-white">
           {items.map((i) => (

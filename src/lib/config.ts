@@ -1,5 +1,5 @@
 export const site = {
-  name: "AgriLand",
+  name: "Seloland",
   tagline: "Agricultural Land Marketplace",
   description:
     "A trusted marketplace connecting agricultural landowners with genuine investors through secure, transparent, and profitable land deals across Maharashtra and India.",
@@ -13,9 +13,9 @@ export const site = {
   // Contact details come from env vars so the real numbers can be set per deployment.
   // The fallbacks are the values the site shipped with; replace them before running ads (see ADS_COMPLIANCE_CHECKLIST.md).
   supportPhone: env("NEXT_PUBLIC_SUPPORT_PHONE") || "1800-123-4567",
-  supportPhoneHref: `tel:${(env("NEXT_PUBLIC_SUPPORT_PHONE") || "18001234567").replace(/[^d+]/g, "")}`,
+  supportPhoneHref: `tel:${(env("NEXT_PUBLIC_SUPPORT_PHONE") || "18001234567").replace(/[^\d+]/g, "")}`,
   whatsapp: env("NEXT_PUBLIC_WHATSAPP_URL") || "https://wa.me/918001234567",
-  email: env("NEXT_PUBLIC_SUPPORT_EMAIL") || "support@agriland.in",
+  email: env("NEXT_PUBLIC_SUPPORT_EMAIL") || "support@seloland.com",
   /** true only when the deployment has set its real phone number */
   contactConfigured: Boolean(env("NEXT_PUBLIC_SUPPORT_PHONE")),
   /** profile links; icons are hidden for networks that are not configured */

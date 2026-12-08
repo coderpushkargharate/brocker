@@ -17,7 +17,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const q = await searchParams;
   return {
     title: `Agricultural Land for Sale in ${district}, Maharashtra`,
-    description: `Buy verified agricultural land and farm land in ${district} district, Maharashtra. Compare price per acre, water source, soil and road access, and contact farmers directly on AgriLand.`,
+    description: `Buy verified agricultural land and farm land in ${district} district, Maharashtra. Compare price per acre, water source, soil and road access, and contact farmers directly on Seloland.`,
     alternates: { canonical: `/locations/${district.toLowerCase()}` },
     robots: Object.values(q).some(Boolean) ? { index: false, follow: true } : undefined,
   };

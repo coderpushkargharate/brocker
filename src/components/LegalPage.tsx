@@ -70,7 +70,7 @@ export function LegalPage({ title, path, intro, sections }: { title: string; pat
   );
 }
 
-/** "AgriLand" or "<Legal Name> ("AgriLand")" when the legal entity is configured. */
+/** "Seloland" or "<Legal Name> ("Seloland")" when the legal entity is configured. */
 export function Operator() {
   return site.legal.name ? (
     <>

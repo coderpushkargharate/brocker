@@ -87,7 +87,7 @@ export function PwaManager() {
   return (
     <div role="status" className="fixed inset-x-0 bottom-0 z-[70] flex justify-center p-3 pb-[max(12px,env(safe-area-inset-bottom))]">
       <div className="flex items-center gap-3 rounded-xl bg-ink px-4 py-3 text-[14px] text-white shadow-soft">
-        A new version of AgriLand is available.
+        A new version of Seloland is available.
         <button
           type="button"
           onClick={() => {
@@ -140,12 +140,12 @@ export function InstallStatus() {
   const [env, setEnv] = useState<{ standalone: boolean; ios: boolean } | null>(null);
   useEffect(() => setEnv({ standalone: isStandalone(), ios: isIos() }), []);
   if (!env) return null;
-  if (env.standalone) return <p className="rounded-xl bg-mint-50 p-4 text-[14.5px] text-brand">You are already using the installed AgriLand app.</p>;
+  if (env.standalone) return <p className="rounded-xl bg-mint-50 p-4 text-[14.5px] text-brand">You are already using the installed Seloland app.</p>;
   if (prompt)
     return (
       <div className="rounded-xl border border-line bg-white p-4">
-        <p className="text-[14.5px] text-body">Your browser can install AgriLand directly.</p>
-        <InstallButton className="btn btn-primary mt-3 h-11 px-5" label="Install AgriLand" />
+        <p className="text-[14.5px] text-body">Your browser can install Seloland directly.</p>
+        <InstallButton className="btn btn-primary mt-3 h-11 px-5" label="Install Seloland" />
       </div>
     );
   if (env.ios) return <p className="rounded-xl bg-mint-50 p-4 text-[14.5px] text-ink">On iPhone and iPad, follow the Safari steps below.</p>;

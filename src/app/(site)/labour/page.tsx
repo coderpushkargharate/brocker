@@ -199,7 +199,7 @@ export default async function LabourPage({ searchParams }: Props) {
                       <a href={telLink(j.phone)} className="btn btn-outline h-10 px-5 text-[14px]">
                         Call
                       </a>
-                      <a href={waLink(j.phone, `Hello ${j.name}, I saw your requirement for ${j.item || "workers"} on AgriLand. I am interested.`)} target="_blank" rel="noopener noreferrer" className="btn h-10 bg-[#15803d] px-5 text-[14px] text-white">
+                      <a href={waLink(j.phone, `Hello ${j.name}, I saw your requirement for ${j.item || "workers"} on Seloland. I am interested.`)} target="_blank" rel="noopener noreferrer" className="btn h-10 bg-[#15803d] px-5 text-[14px] text-white">
                         <WhatsAppIcon /> WhatsApp
                       </a>
                     </div>

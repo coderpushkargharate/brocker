@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ExternalLink, Heart, Inbox, LayoutDashboard, LogOut, Map, Menu, Plus, Users, X, Store, HardHat, PhoneCall, Star, Tags, Settings, Newspaper, History, PanelTop } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
-import { LogoMark } from "../Logo";
+import { LogoMark, Wordmark } from "../Logo";
 
 const LINKS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
@@ -98,7 +98,7 @@ export function AdminNav({ name, counts }: { name: string; counts: Counts }) {
     <>
       <div className="sticky top-0 z-30 flex h-14 items-center justify-between bg-forest px-4 text-white lg:hidden">
         <span className="flex items-center gap-2 font-semibold">
-          <LogoMark size={30} /> AgriLand Admin
+          <LogoMark size={30} /> Seloland Admin
         </span>
         <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} className="flex h-11 w-11 items-center justify-center">
           {open ? <X /> : <Menu />}
@@ -109,9 +109,7 @@ export function AdminNav({ name, counts }: { name: string; counts: Counts }) {
         <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
           <LogoMark size={36} />
           <div>
-            <p className="text-[17px] font-bold">
-              Agri<span className="text-[#fbbf24]">Land</span>
-            </p>
+            <Wordmark dark className="text-[17px]" />
             <p className="text-[11.5px] text-white/60">Admin • {name}</p>
           </div>
         </div>

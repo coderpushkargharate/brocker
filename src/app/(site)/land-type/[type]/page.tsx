@@ -16,7 +16,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const q = await searchParams;
   return {
     title: `${c.name} for Sale in Maharashtra`,
-    description: `Find verified ${c.name.toLowerCase()} for sale in Pune, Satara, Nashik, Kolhapur and across Maharashtra. Clear titles, verified documents and direct farmer contact on AgriLand.`,
+    description: `Find verified ${c.name.toLowerCase()} for sale in Pune, Satara, Nashik, Kolhapur and across Maharashtra. Clear titles, verified documents and direct farmer contact on Seloland.`,
     alternates: { canonical: `/land-type/${c.slug}` },
     robots: Object.values(q).some(Boolean) ? { index: false, follow: true } : undefined,
   };

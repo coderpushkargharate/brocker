@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Leaf, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { LogoMark, Wordmark } from "./Logo";
 import { site } from "@/lib/config";
 import { CookieSettingsLink } from "./Consent";
 import { InstallButton } from "./Pwa";
@@ -68,13 +69,9 @@ export function Footer() {
     <footer className="bg-forest pb-[env(safe-area-inset-bottom)] text-white">
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.3fr_repeat(4,1fr)] md:gap-8">
         <div>
-          <Link href="/" className="inline-flex items-center gap-3" aria-label="AgriLand home">
-            <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-brand">
-              <Leaf className="h-5 w-5" fill="currentColor" />
-            </span>
-            <span className="text-[21px] font-bold">
-              Agri<span className="text-[#fbbf24]">Land</span>
-            </span>
+          <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name} home`}>
+            <LogoMark />
+            <Wordmark dark className="text-[21px]" />
           </Link>
           <p className="mt-4 max-w-[320px] text-[13.5px] leading-relaxed text-white/75">
             A marketplace connecting agricultural landowners and buyers in Maharashtra through checked listings and direct communication.
@@ -133,7 +130,7 @@ export function Footer() {
             © {new Date().getFullYear()} {site.legal.name || site.name}. All rights reserved.
           </p>
           <p className="max-w-[640px]">
-            AgriLand is a listing platform, not a party to any sale. Always verify title documents and get independent legal advice before buying land.{" "}
+            Seloland is a listing platform, not a party to any sale. Always verify title documents and get independent legal advice before buying land.{" "}
             <Link href="/disclaimer" className="underline hover:text-white">
               Read disclaimer
             </Link>

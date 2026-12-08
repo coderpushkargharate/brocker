@@ -25,7 +25,7 @@ export default async function BlogIndex({ searchParams }: Props) {
   const usedCats = db.blogCategories.filter((c) => all.some((p) => p.categoryId === c.id));
   return (
     <BlogListing
-      title="AgriLand Blog"
+      title="Seloland Blog"
       sub="Guides on land documents, pricing, buying and selling agricultural land in Maharashtra."
       crumbs={[{ name: "Home", href: "/" }, { name: "Blog" }]}
       items={items}
